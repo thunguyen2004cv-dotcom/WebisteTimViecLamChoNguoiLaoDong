@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân hệ Nhà tuyển dụng — ViecLamViet (Quản lý Tin, Phỏng vấn & Tuyển dụng)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230284C7'/%3E%3Crect x='11' y='16' width='26' height='19' rx='4' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M18 16v-2.5A2.5 2.5 0 0 1 20.5 11h7A2.5 2.5 0 0 1 30 13.5V16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/global.css" />
+  <link rel="stylesheet" href="./employer.css" />
+</head>
+<body>
+
+  <!-- Header trang Nhà tuyển dụng -->
+  <div id="portal-top-header"></div>
+
+  <div class="portal-layout">
+    <!-- Sidebar Doanh nghiệp -->
+    <aside class="portal-sidebar">
+      <div>
+        <div class="portal-org-box">
+          <span class="badge badge-verified" id="emp-sidebar-mst-badge">Đã xác thực MST</span>
+          <div class="portal-org-name" id="emp-sidebar-company">Công ty TNHH Điện tử VinaTech</div>
+          <div class="portal-org-sub" id="emp-sidebar-sub">MST 0108923456</div>
+          <div style="font-size:12px; color:var(--cerulean-primary); margin-top:6px; font-weight:600;" id="emp-sidebar-hr"></div>
+        </div>
+
+        <ul class="portal-menu">
+          <li>
+            <button type="button" class="portal-menu-btn active" id="emp-nav-interviews" onclick="switchEmployerTab('interviews')">
+              <span>Ứng viên & Lịch phỏng vấn</span>
+              <span class="badge badge-pending" id="emp-menu-badge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="emp-nav-chat" onclick="switchEmployerTab('chat')">
+              <span>Chat với Ứng viên</span>
+              <span class="badge badge-sky" id="emp-chat-badge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="emp-nav-jobs" onclick="switchEmployerTab('jobs')">
+              <span>Quản lý & Đăng tin mới</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div style="background:var(--sky-canvas); border:1px solid var(--line-sky); padding:13px; border-radius:var(--radius-sm); font-size:12.5px; color:var(--ink-body);">
+        <strong>Liên thông dữ liệu:</strong> Khi bạn duyệt lịch, nhắn tin hoặc chốt "Đạt phỏng vấn", ứng viên sẽ nhận được thông báo tức thì ở Trang chủ.
+      </div>
+    </aside>
+
+    <!-- Nội dung chính Doanh nghiệp -->
+    <main class="portal-main">
+      <div class="employer-welcome-banner">
+        <div>
+          <h1 style="font-size:22px; font-weight:800; color:var(--ink-navy); letter-spacing:-0.02em;">
+            Bàn làm việc Nhà tuyển dụng
+          </h1>
+          <p style="font-size:13.5px; color:var(--ink-body); margin-top:2px;">
+            Xem hồ sơ CV 1-Chạm, phản hồi lịch phỏng vấn, chốt nhận việc và xuất báo cáo ứng viên.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="switchEmployerTab('chat')">
+            💬 Chat với Ứng viên
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportEmployerCandidatesCSV()">
+            📊 Xuất danh sách ứng viên (CSV)
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchEmployerTab('jobs'); document.getElementById('emp-job-title').focus()">
+            + Đăng tin tuyển dụng mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Dải số liệu tổng quan -->
+      <div class="stats-grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Tin đang niêm yết</div>
+          <div class="stat-value" id="emp-stat-active-jobs">0</div>
+          <div class="stat-note">Hiển thị trên bảng tin ứng viên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tổng lượt đặt lịch</div>
+          <div class="stat-value" id="emp-stat-total-apps">0</div>
+          <div class="stat-note">Đính kèm sẵn hồ sơ CV</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lịch hẹn chờ duyệt</div>
+          <div class="stat-value" id="emp-stat-pending-interviews" style="color:var(--amber-signal);">0</div>
+          <div class="stat-note">Cần phản hồi sớm cho ứng viên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Đã duyệt / Nhận việc</div>
+          <div class="stat-value" id="emp-stat-confirmed-interviews" style="color:var(--jade-trust);">0</div>
+          <div class="stat-note">Đã xác nhận & Hẹn đi làm</div>
+        </div>
+      </div>
+
+      <!-- Biểu đồ phễu hiệu quả tuyển dụng -->
+      <div class="panel-card" style="padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <strong style="font-size:14.5px; color:var(--ink-navy);">Phễu chuyển đổi tuyển dụng của doanh nghiệp</strong>
+          <span class="badge badge-sky">Thống kê tự động</span>
+        </div>
+        <div class="funnel-grid" id="employer-funnel-bars"></div>
+      </div>
+
+      <!-- TAB 1: QUẢN LÝ ỨNG VIÊN & XỬ LÝ LỊCH HẸN PHỎNG VẤN -->
+      <div id="emp-section-interviews">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Danh sách ứng viên đăng ký lịch phỏng vấn</h2>
+              <p style="font-size:13px; color:var(--ink-muted); margin-top:2px;">Kiểm tra CV, nhắn tin trao đổi, xác nhận khung giờ hoặc chốt "Đạt phỏng vấn / Nhận việc".</p>
+            </div>
+            <div class="employer-filter-toolbar">
+              <div class="emp-cand-search-wrap">
+                <input type="text" id="emp-cand-search" class="form-control emp-cand-search-input" placeholder="🔍 Tìm tên ứng viên, số điện thoại, vị trí..." oninput="renderEmployerDashboard()" />
+              </div>
+              <div class="employer-filter-bar" id="employer-int-filter-bar" style="margin-bottom:0;">
+                <button type="button" class="btn btn-soft btn-sm active-filter" data-int-filter="ALL" onclick="setEmployerIntFilter('ALL')">
+                  <span>Tất cả (<span id="emp-filter-count-all">0</span>)</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-int-filter="PENDING" onclick="setEmployerIntFilter('PENDING')">
+                  <span>Chờ duyệt (<span id="emp-filter-count-pending">0</span>)</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-int-filter="CONFIRMED" onclick="setEmployerIntFilter('CONFIRMED')">
+                  <span>Đã xác nhận (<span id="emp-filter-count-confirmed">0</span>)</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-int-filter="HIRED" onclick="setEmployerIntFilter('HIRED')">
+                  <span>Đạt / Nhận việc (<span id="emp-filter-count-hired">0</span>)</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-int-filter="CANCELLED" onclick="setEmployerIntFilter('CANCELLED')">
+                  <span>Huỷ hẹn (<span id="emp-filter-count-cancelled">0</span>)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ứng viên & Hồ sơ CV</th>
+                  <th>Vị trí ứng tuyển</th>
+                  <th>Ngày & Khung giờ</th>
+                  <th>Hình thức</th>
+                  <th>Trạng thái</th>
+                  <th>Quyết định của Nhân sự</th>
+                </tr>
+              </thead>
+              <tbody id="employer-interviews-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CHAT: HỘP THƯ TIN NHẮN 2 CHIỀU GIỮA HR & NGƯỜI LAO ĐỘNG -->
+      <div id="emp-section-chat" style="display:none;">
+        <div class="panel-card" style="padding:0; overflow:hidden;">
+          <div style="padding:18px 22px; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--sky-canvas);">
+            <div>
+              <h2 class="panel-card-title">💬 Hộp thư Chat với Ứng viên</h2>
+              <p style="font-size:13px; color:var(--ink-body); margin-top:2px;">
+                Trao đổi trực tiếp với các ứng viên ứng tuyển vào doanh nghiệp của bạn. Khi bạn gửi tin nhắn, ứng viên nhận phản hồi ngay lập tức.
+              </p>
+            </div>
+            <a href="../index.html" class="btn btn-outline btn-sm" style="text-decoration:none;">
+              ← Mở Trang chủ để kiểm tra
+            </a>
+          </div>
+
+          <div class="hr-messenger-grid">
+            <!-- Cột danh sách hội thoại ứng viên -->
+            <div class="hr-messenger-sidebar">
+              <div class="hr-messenger-sidebar-head">
+                <span>Danh sách hội thoại ứng viên</span>
+                <span class="badge badge-sky" id="hr-thread-count-label">0 hội thoại</span>
+              </div>
+              <div id="hr-chat-thread-list" class="hr-thread-list"></div>
+            </div>
+
+            <!-- Cột nội dung chat & khung trả lời của HR -->
+            <div class="hr-messenger-main">
+              <div id="hr-chat-active-header" class="hr-messenger-active-head"></div>
+
+              <div id="hr-chat-active-messages" class="chat-messages-box hr-messenger-messages"></div>
+
+              <div style="padding:10px 18px; border-top:1px solid var(--line-soft); background:#f8fafc;">
+                <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted); margin-bottom:6px;">
+                  Mẫu phản hồi nhanh của Nhân sự (Bấm để điền nhanh):
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft btn-sm" style="font-size:11.5px; padding:4px 10px;" onclick="fillHrQuickReply('Chào bạn, phòng Nhân sự đã nhận được tin nhắn và xác nhận lịch hẹn phỏng vấn của bạn nhé!')">
+                    + Xác nhận lịch hẹn
+                  </button>
+                  <button type="button" class="btn btn-soft btn-sm" style="font-size:11.5px; padding:4px 10px;" onclick="fillHrQuickReply('Xe đưa đón công ty có đi qua điểm hẹn lúc 07:10 sáng, bạn có mặt trước 5 phút nhé.')">
+                    + Báo điểm xe đưa đón
+                  </button>
+                  <button type="button" class="btn btn-soft btn-sm" style="font-size:11.5px; padding:4px 10px;" onclick="fillHrQuickReply('Mời bạn mang CCCD gốc đến cổng B nhà máy gặp phòng Nhân sự để nhận việc ngay.')">
+                    + Hướng dẫn đến cổng nhà máy
+                  </button>
+                </div>
+              </div>
+
+              <form onsubmit="submitHrMessengerReply(event)" class="hr-messenger-input-bar">
+                <input type="text" id="hr-chat-reply-input" class="form-control" placeholder="Nhập tin nhắn gửi tới ứng viên..." required />
+                <button type="submit" class="btn btn-primary" style="flex-shrink:0;">
+                  Gửi cho Ứng viên
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUẢN LÝ & ĐĂNG TIN TUYỂN DỤNG MỚI -->
+      <div id="emp-section-jobs" style="display:none;">
+        <div class="panel-card" id="emp-job-form-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title" id="emp-job-form-title">Soạn tin tuyển dụng mới</h2>
+              <p style="font-size:13px; color:var(--ink-muted);" id="emp-job-form-sub">Tin đăng mới sẽ chuyển tới bộ phận Quản trị viên để kiểm tra quy chuẩn 3 KHÔNG trước khi hiển thị.</p>
+            </div>
+            <span class="badge badge-sky" id="emp-job-edit-badge" style="display:none;">Đang chỉnh sửa tin đăng</span>
+          </div>
+
+          <form onsubmit="handleEmployerPostJob(event)">
+            <input type="hidden" id="emp-editing-job-id" value="" />
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Chức danh tuyển dụng</label>
+                <input type="text" id="emp-job-title" class="form-control" placeholder="Ví dụ: Công nhân Lắp ráp Linh kiện Điện tử" required />
+              </div>
+              <div class="form-group">
+                <div class="form-label-with-action">
+                  <label class="form-label" for="emp-job-category" style="margin-bottom:0;">Ngành nghề</label>
+                  <button
+                    type="button"
+                    class="catalog-propose-link-btn"
+                    onclick="openEmployerProposeCatalogModal('category', 'emp-job-category')"
+                  >
+                    + Đề xuất ngành mới
+                  </button>
+                </div>
+                <select id="emp-job-category" class="form-control">
+                  <option value="Lao động phổ thông / KCN">Lao động phổ thông / KCN</option>
+                  <option value="Kỹ thuật / Cơ khí">Kỹ thuật / Cơ khí</option>
+                  <option value="Văn phòng / Hành chính">Văn phòng / Hành chính</option>
+                  <option value="IT / Công nghệ">IT / Công nghệ</option>
+                  <option value="Bán lẻ / Dịch vụ">Bán lẻ / Dịch vụ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Khoảng lương cam kết (Triệu VNĐ/tháng)</label>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                  <input type="number" id="emp-job-sal-min" class="form-control" value="10" min="1" step="0.5" required />
+                  <input type="number" id="emp-job-sal-max" class="form-control" value="15" min="1" step="0.5" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-label-with-action">
+                  <label class="form-label" for="emp-job-location" style="margin-bottom:0;">Khu vực / Khu công nghiệp</label>
+                  <button
+                    type="button"
+                    class="catalog-propose-link-btn"
+                    onclick="openEmployerProposeCatalogModal('location', 'emp-job-location')"
+                  >
+                    + Đề xuất KCN mới
+                  </button>
+                </div>
+                <select id="emp-job-location" class="form-control">
+                  <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                  <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                  <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                  <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                  <option value="Đà Nẵng">Đà Nẵng</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Ca làm việc</label>
+                <select id="emp-job-shift" class="form-control">
+                  <option value="Ca xoay 2 ca (Sáng / Chiều)">Ca xoay 2 ca (Sáng / Chiều)</option>
+                  <option value="Giờ hành chính (08:00 - 17:00)">Giờ hành chính (08:00 - 17:00)</option>
+                  <option value="Giờ hành chính hoặc Ca xoay">Giờ hành chính hoặc Ca xoay</option>
+                  <option value="Thứ 2 – Thứ 6 (Nghỉ T7, CN)">Thứ 2 – Thứ 6 (Nghỉ T7, CN)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tuyến xe đưa đón &amp; Hỗ trợ Ký túc xá</label>
+                <input type="text" id="emp-job-shuttle" class="form-control" value="Có xe đưa đón miễn phí & Ký túc xá cho công nhân ở xa" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group" id="emp-perks-form-group" style="min-width:0;">
+                <label class="form-label" for="emp-perks-menu-btn">Quyền lợi &amp; Phụ cấp</label>
+                <input type="hidden" id="emp-job-perks" value="Bao cơm 2 bữa, Đóng BHXH ngay, Có xe đưa đón, Thưởng chuyên cần" />
+                <div class="perks-multiselect-wrap" id="emp-perks-multiselect-wrap">
+                  <button
+                    type="button"
+                    class="form-control perks-multiselect-trigger"
+                    id="emp-perks-menu-btn"
+                    aria-expanded="false"
+                    onclick="toggleEmpPerksDropdown(event)"
+                  >
+                    <span class="perks-trigger-summary" id="emp-perks-trigger-summary">Đã chọn 4 quyền lợi</span>
+                    <span class="perks-trigger-right">
+                      <span class="perks-count-badge" id="emp-perks-count-badge">4</span>
+                      <svg class="perks-chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div class="perks-dropdown-menu" id="emp-perks-dropdown-menu">
+                    <div class="perks-dropdown-head">
+                      <span class="perks-dropdown-title">Chọn Quyền lợi &amp; Phụ cấp đãi ngộ</span>
+                      <div class="perks-dropdown-quick-actions">
+                        <button type="button" class="perks-quick-link" onclick="applyDefaultEmployerPerks()">Mặc định KCN</button>
+                        <span style="color:#cbd5e1;">•</span>
+                        <button type="button" class="perks-quick-link danger" onclick="clearAllEmployerPerks()">Bỏ chọn hết</button>
+                      </div>
+                    </div>
+
+                    <div class="perks-options-list" id="emp-perks-options-list"></div>
+
+                    <div class="perks-custom-add-bar">
+                      <input
+                        type="text"
+                        id="emp-custom-perk-input"
+                        class="form-control perks-custom-input"
+                        placeholder="Nhập thêm phụ cấp khác (nếu có)..."
+                        onkeydown="handleCustomPerkKeydown(event)"
+                      />
+                      <button type="button" class="btn btn-soft btn-sm" onclick="addCustomEmployerPerk()">+ Thêm</button>
+                      <button type="button" class="btn btn-primary btn-sm" onclick="closeEmpPerksDropdown()">Xong</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="perks-selected-chips" id="emp-perks-selected-chips"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mã số thuế (MST) doanh nghiệp</label>
+                <input type="text" id="emp-job-mst" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mô tả công việc &amp; Yêu cầu</label>
+              <textarea id="emp-job-desc" rows="2" class="form-control" required>Làm việc trong môi trường điều hòa sạch sẽ, lắp ráp bảng mạch theo hướng dẫn. Hỗ trợ đào tạo từ đầu, nhận việc ngay sau phỏng vấn.</textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="emp-job-submit-btn">
+                Gửi tin tuyển dụng chờ duyệt
+              </button>
+              <button type="button" class="btn btn-outline" id="emp-job-cancel-edit-btn" style="display:none;" onclick="cancelEditEmployerJob()">
+                Hủy chỉnh sửa
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Danh mục tin tuyển dụng của doanh nghiệp</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Chức danh công việc</th>
+                  <th>Ngành nghề & Khu vực</th>
+                  <th>Mức lương niêm yết</th>
+                  <th>Mã số thuế</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="employer-jobs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL ĐỀ XUẤT DỜI GIỜ PHỎNG VẤN -->
+  <div class="modal-backdrop" id="modal-reschedule">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Đề xuất khung giờ phỏng vấn mới</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-reschedule')">×</button>
+      </div>
+      <form onsubmit="submitEmployerReschedule(event)">
+        <div class="modal-body">
+          <input type="hidden" id="resched-id" />
+          <p style="font-size:13.5px; color:var(--ink-body); margin-bottom:14px;">
+            Gửi khung giờ hẹn mới cho ứng viên <strong id="resched-cand-name"></strong>.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Ngày phỏng vấn mới</label>
+            <input type="date" id="resched-date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Khung giờ mới</label>
+            <select id="resched-slot" class="form-control">
+              <option value="Ca Sáng (09:00 - 11:00)">Ca Sáng (09:00 – 11:00)</option>
+              <option value="Ca Chiều (14:30 - 16:30)">Ca Chiều (14:30 – 16:30)</option>
+              <option value="Ngoài giờ tan ca (18:30 - 20:00)">Ngoài giờ tan ca (18:30 – 20:00)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lời nhắn gửi ứng viên</label>
+            <input type="text" id="resched-note" class="form-control" value="Phòng Nhân sự có lịch họp đột xuất vào giờ cũ, mong bạn chuyển sang khung giờ mới này." required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-reschedule')">Đóng</button>
+          <button type="submit" class="btn btn-primary">Gửi đề xuất đổi giờ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL XEM NHANH CV ỨNG VIÊN -->
+  <div class="modal-backdrop" id="modal-view-cv">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Hồ sơ CV đính kèm của ứng viên</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-view-cv')">×</button>
+      </div>
+      <div class="modal-body" id="modal-cv-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('modal-view-cv')">Đóng hồ sơ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHAT NHẮN TIN VỚI ỨNG VIÊN -->
+  <div class="modal-backdrop" id="modal-emp-chat">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="emp-chat-title">Nhắn tin với Ứng viên</div>
+          <div style="font-size:12px; color:var(--jade-trust); font-weight:600;">Đồng bộ trực tiếp với hộp thư của ứng viên</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-emp-chat')">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="emp-chat-int-id" />
+        <div class="chat-messages-box" id="emp-chat-messages-box"></div>
+        <form onsubmit="submitEmployerChatMsg(event)" style="display:flex; gap:8px;">
+          <input type="text" id="emp-chat-input" class="form-control" placeholder="Nhập lời nhắn gửi ứng viên..." required />
+          <button type="submit" class="btn btn-primary">Gửi</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL HỒ SƠ DOANH NGHIỆP & TÀI KHOẢN HR -->
+  <div class="modal-backdrop" id="modal-employer-account">
+    <div class="modal-dialog" style="max-width:540px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">🏢 Hồ sơ Doanh nghiệp &amp; Tài khoản HR</div>
+          <div style="font-size:12px; color:var(--jade-trust); font-weight:600;">Cập nhật thông tin công ty, người phụ trách Nhân sự &amp; bảo mật</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-employer-account')">×</button>
+      </div>
+      <form onsubmit="submitEmployerAccountUpdate(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="emp-acct-company">Tên Pháp nhân Doanh nghiệp</label>
+            <input type="text" id="emp-acct-company" class="form-control" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="emp-acct-mst">Mã số thuế (MST)</label>
+              <input type="text" id="emp-acct-mst" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <div class="form-label-with-action">
+                <label class="form-label" for="emp-acct-location" style="margin-bottom:0;">Khu vực / Địa chỉ nhà máy</label>
+                <button
+                  type="button"
+                  class="catalog-propose-link-btn"
+                  onclick="openEmployerProposeCatalogModal('location', 'emp-acct-location')"
+                >
+                  + Đề xuất KCN mới
+                </button>
+              </div>
+              <select id="emp-acct-location" class="form-control">
+                <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="emp-acct-name">Họ tên Phụ trách Nhân sự (HR)</label>
+              <input type="text" id="emp-acct-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-acct-phone">Số điện thoại Liên hệ Tuyển dụng</label>
+              <input type="text" id="emp-acct-phone" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="emp-acct-email">Email Phòng Nhân sự</label>
+              <input type="email" id="emp-acct-email" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-acct-password">Đổi mật khẩu mới (Chữ Hoa + Ký tự đặc biệt)</label>
+              <div class="pw-input-wrap">
+                <input type="password" id="emp-acct-password" class="form-control" placeholder="Để trống nếu giữ nguyên..." oninput="renderPasswordRulesChecklist('emp-acct-password', 'emp-acct-pw-checklist')" />
+                <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('emp-acct-password', this)" title="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
+              </div>
+            </div>
+          </div>
+          <div class="pw-checklist-box" id="emp-acct-pw-checklist" style="margin-top:2px;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-employer-account')">Đóng</button>
+          <button type="submit" class="btn btn-primary">Lưu thông tin Doanh nghiệp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ĐỀ XUẤT NGÀNH NGHỀ / KHU CÔNG NGHIỆP MỚI CHỜ ADMIN DUYỆT -->
+  <div class="modal-backdrop" id="modal-emp-propose-catalog">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="emp-prop-modal-title">Đề xuất bổ sung Danh mục mới</div>
+          <div style="font-size:12px; color:var(--cerulean-deep); font-weight:600;" id="emp-prop-modal-sub">
+            Gửi Ban Quản trị duyệt mở công khai &amp; sử dụng ngay để soạn tin tuyển dụng
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-emp-propose-catalog')">×</button>
+      </div>
+      <form onsubmit="submitEmployerCatalogProposal(event)">
+        <div class="modal-body">
+          <input type="hidden" id="emp-prop-type" value="category" />
+          <input type="hidden" id="emp-prop-target-select" value="emp-job-category" />
+
+          <div class="emp-proposal-notice-box">
+            <strong>⏳ Cơ chế xét duyệt danh mục:</strong> Đề xuất của doanh nghiệp sẽ ở trạng thái <strong>Chờ Admin duyệt</strong> (chưa hiển thị trên bộ lọc công khai để tránh trùng lặp/rác), nhưng bạn <strong>vẫn chọn ngay được mục này</strong> để hoàn tất gửi tin tuyển dụng mà không bị gián đoạn.
+          </div>
+
+          <!-- Khối trường khi đề xuất Ngành nghề -->
+          <div id="emp-prop-fields-category">
+            <div class="form-group">
+              <label class="form-label" for="emp-prop-cat-name">Tên ngành nghề / lĩnh vực đề xuất mới</label>
+              <input
+                type="text"
+                id="emp-prop-cat-name"
+                class="form-control"
+                placeholder="Ví dụ: Dệt may / Da giày hoặc Chế biến Thực phẩm"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-prop-cat-icon">Biểu tượng đại diện ngành</label>
+              <select id="emp-prop-cat-icon" class="form-control">
+                <option value="🏭">🏭 Sản xuất / Nhà máy công nghiệp</option>
+                <option value="🧵">🧵 Dệt may / Da giày / Thời trang</option>
+                <option value="🍱">🍱 Chế biến Thực phẩm / Thủy sản</option>
+                <option value="🚚">🚚 Kho vận / Giao nhận / Logistics</option>
+                <option value="🔌">🔌 Điện tử / Tự động hóa / Điện lạnh</option>
+                <option value="🧪">🧪 Hóa chất / Dược phẩm / Phòng Lab</option>
+                <option value="🏗️">🏗️ Xây dựng / Nội thất / Công trình</option>
+                <option value="💼">💼 Chuyên môn / Khối Văn phòng khác</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="emp-prop-cat-desc">Mô tả các vị trí tuyển dụng thuộc ngành này</label>
+              <input
+                type="text"
+                id="emp-prop-cat-desc"
+                class="form-control"
+                placeholder="Ví dụ: Công nhân may công nghiệp, cắt vải, QC hàng may mặc xuất khẩu..."
+              />
+            </div>
+          </div>
+
+          <!-- Khối trường khi đề xuất Khu vực / KCN -->
+          <div id="emp-prop-fields-location" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="emp-prop-loc-name">Tên Tỉnh thành / Khu công nghiệp đề xuất</label>
+              <input
+                type="text"
+                id="emp-prop-loc-name"
+                class="form-control"
+                placeholder="Ví dụ: Hải Phòng / KCN Tràng Duệ hoặc Đồng Nai / KCN Amata"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-prop-loc-region">Vùng miền</label>
+              <select id="emp-prop-loc-region" class="form-control">
+                <option value="Miền Bắc">Miền Bắc</option>
+                <option value="Miền Trung">Miền Trung</option>
+                <option value="Miền Nam">Miền Nam</option>
+                <option value="Toàn quốc">Toàn quốc</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="emp-prop-loc-iz">Cụm KCN / Địa chỉ nhà máy chi tiết</label>
+              <input
+                type="text"
+                id="emp-prop-loc-iz"
+                class="form-control"
+                placeholder="Ví dụ: Lô CN4, KCN Tràng Duệ, huyện An Dương, Hải Phòng"
+              />
+            </div>
+          </div>
+
+          <div class="emp-proposal-history-box" id="emp-prop-history-box" style="display:none;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-emp-propose-catalog')">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="emp-prop-submit-btn">Gửi đề xuất &amp; Chọn ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/store.js"></script>
+  <script src="./employer.js"></script>
+</body>
+</html>

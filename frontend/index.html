@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViecLamViet — Việc Thật • Lương Thật | Tìm Việc, Tạo CV & Đặt Lịch Phỏng Vấn</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230284C7'/%3E%3Crect x='11' y='16' width='26' height='19' rx='4' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M18 16v-2.5A2.5 2.5 0 0 1 20.5 11h7A2.5 2.5 0 0 1 30 13.5V16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./shared/global.css" />
+  <link rel="stylesheet" href="./candidate.css" />
+</head>
+<body>
+
+  <!-- Header chính của Trang chủ Khách hàng -->
+  <header class="candidate-header" id="top">
+    <div class="container">
+      <div class="candidate-nav">
+        <a href="./index.html" class="vieclamviet-logo" title="ViecLamViet — Việc Thật • Lương Thật">
+          <svg class="vieclamviet-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="vlvGradHome" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="45%" stop-color="#0EA5E9" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="13" fill="url(#vlvGradHome)" />
+            <path d="M19 16.5V14.2C19 12.985 19.985 12 21.2 12H26.8C28.015 12 29 12.985 29 14.2V16.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="11.5" y="16.5" width="25" height="18.5" rx="4" stroke="white" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M12 24.2C15.8 26.8 19.8 28 24 28C28.2 28 32.2 26.8 36 24.2" stroke="white" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="24" cy="22.4" r="1.6" fill="white" />
+          </svg>
+          <div class="vieclamviet-logo-text">
+            <div class="vieclamviet-logo-wordmark">
+              <span class="part-vieclam">ViecLam</span><span class="part-viet">Viet</span>
+            </div>
+            <span class="vieclamviet-logo-tagline">VIỆC THẬT &bull; LƯƠNG THẬT</span>
+          </div>
+        </a>
+
+        <ul class="nav-links" id="desktop-nav-links">
+          <li><a href="#jobs-section" data-section="jobs-section" class="active">Bảng tin việc làm</a></li>
+          <li><a href="#cv-builder-section" data-section="cv-builder-section">Hồ sơ CV 1-Chạm</a></li>
+          <li><a href="#salary-calc-section" data-section="salary-calc-section">Tính lương Gross - Net</a></li>
+          <li><a href="#commitment-section" data-section="commitment-section">Cam kết 3 KHÔNG</a></li>
+        </ul>
+
+        <!-- Khu vực góc phải: Biểu tượng Chuông Thông báo + Menu nhỏ sổ xuống (Lịch hẹn & Tài khoản) -->
+        <div class="nav-actions" id="header-auth-area"></div>
+      </div>
+
+      <!-- Thanh điều hướng nhanh trên màn hình điện thoại -->
+      <nav class="mobile-quick-nav" id="mobile-nav-links" aria-label="Điều hướng di động">
+        <a href="#jobs-section" data-section="jobs-section" class="active">Việc làm</a>
+        <a href="#cv-builder-section" data-section="cv-builder-section">CV 1-Chạm</a>
+        <a href="#salary-calc-section" data-section="salary-calc-section">Tính lương</a>
+        <a href="#commitment-section" data-section="commitment-section">Cam kết 3K</a>
+      </nav>
+    </div>
+    <!-- Thanh tiến trình cuộn trên Header khi di chuột / cuộn trang lên xuống -->
+    <div class="header-scroll-progress" id="scroll-progress-bar"></div>
+  </header>
+
+  <!-- HERO & THANH TÌM KIẾM LỚN + CAM KẾT 3 KHÔNG -->
+  <section class="hero-section" id="hero-top-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-trust-tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          100% doanh nghiệp niêm yết đã kiểm tra Mã số thuế
+        </div>
+
+        <h1 class="hero-title">
+          Tìm việc lương rõ ràng, tạo hồ sơ trong một phút và chủ động chọn giờ phỏng vấn
+        </h1>
+        <p class="hero-desc">
+          Dành cho người lao động tại các Khu công nghiệp và văn phòng khắp Việt Nam. Bạn xem trước mức lương thực nhận, chấm điểm độ khớp CV tự động và chọn khung giờ rảnh để nhà tuyển dụng liên hệ.
+        </p>
+
+        <!-- Thanh tìm kiếm lớn -->
+        <div class="search-box-card">
+          <div class="search-form-grid">
+            <div class="search-input-group keyword-full">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="text" id="search-keyword" placeholder="Tìm theo vị trí công việc, nghề nghiệp hoặc tên công ty..." oninput="renderCandidateJobs()" onkeydown="handleSearchKeywordKeydown(event)" />
+            </div>
+
+            <div class="search-input-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <select id="search-location" onchange="renderCandidateJobs()">
+                <option value="ALL">Tất cả khu vực & KCN</option>
+                <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+              </select>
+            </div>
+
+            <div class="search-input-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+              <select id="search-salary" onchange="renderCandidateJobs()">
+                <option value="0">Tất cả mức lương</option>
+                <option value="8">Từ 8 triệu/tháng</option>
+                <option value="12">Từ 12 triệu/tháng</option>
+                <option value="15">Từ 15 triệu/tháng</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg" onclick="renderCandidateJobs(); scrollToId('jobs-section')">
+              Lọc việc làm
+            </button>
+          </div>
+        </div>
+
+        <!-- Tóm tắt nhanh Cam kết 3 KHÔNG trên Hero -->
+        <div class="commitment-3k-grid">
+          <div class="commitment-card">
+            <h4>Không thu phí ứng viên</h4>
+            <p>Miễn phí hoàn toàn từ lúc tạo hồ sơ, đặt lịch hẹn cho đến khi nhận việc.</p>
+          </div>
+          <div class="commitment-card">
+            <h4>Không đa cấp, việc ảo</h4>
+            <p>Chỉ hiển thị tin đăng từ doanh nghiệp có Mã số thuế và địa chỉ nhà máy xác thực.</p>
+          </div>
+          <div class="commitment-card">
+            <h4>Không mập mờ tiền lương</h4>
+            <p>Mọi vị trí đều niêm yết khoảng lương cụ thể bằng con số và danh mục phụ cấp.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minh họa Vector độc quyền -->
+      <div class="hero-illustration-card">
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="16" width="368" height="308" rx="16" fill="#F0F7FD" stroke="#BAE6FD"/>
+            <rect x="40" y="38" width="230" height="142" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+            <rect x="40" y="38" width="230" height="32" rx="10" fill="#E0F2FE"/>
+            <text x="56" y="59" fill="#0F172A" font-size="11.5" font-weight="700" font-family="sans-serif">HỒ SƠ ỨNG VIÊN 1-CHẠM</text>
+            <circle cx="76" cy="104" r="20" fill="#0284C7"/>
+            <path d="M66 116C69 108 83 108 86 116" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="76" cy="98" r="6" fill="#FFFFFF"/>
+            <rect x="108" y="88" width="136" height="10" rx="5" fill="#0F172A"/>
+            <rect x="108" y="106" width="98" height="8" rx="4" fill="#64748B"/>
+            <rect x="56" y="138" width="134" height="24" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+            <text x="68" y="154" fill="#059669" font-size="11" font-weight="700" font-family="sans-serif">ĐÃ XÁC THỰC MST</text>
+
+            <rect x="122" y="156" width="242" height="144" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <rect x="122" y="156" width="242" height="36" rx="10" fill="#0F172A"/>
+            <text x="140" y="179" fill="#FFFFFF" font-size="12" font-weight="700" font-family="sans-serif">PHIẾU HẸN PHỎNG VẤN</text>
+            <rect x="140" y="208" width="98" height="34" rx="8" fill="#F0F7FD" stroke="#BAE6FD"/>
+            <text x="152" y="229" fill="#0F172A" font-size="11.5" font-weight="700" font-family="sans-serif">08:30 Sáng</text>
+            <rect x="248" y="208" width="98" height="34" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+            <text x="258" y="229" fill="#059669" font-size="11.5" font-weight="700" font-family="sans-serif">18:00 Tan ca</text>
+            <rect x="140" y="254" width="206" height="30" rx="8" fill="#0284C7"/>
+            <text x="176" y="273" fill="#FFFFFF" font-size="12" font-weight="700" font-family="sans-serif">Xác nhận lịch qua SĐT</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DANH SÁCH VIỆC LÀM & BỘ LỌC THÔNG MINH -->
+  <section class="section-block" id="jobs-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Bảng niêm yết việc làm đang tuyển</h2>
+          <p class="section-subtitle">Tự động chấm điểm độ khớp với Hồ sơ CV 1-Chạm của bạn, xem đánh giá thực tế và đặt lịch phỏng vấn trực tiếp.</p>
+        </div>
+        <span class="badge badge-verified" id="job-result-counter">Đang hiển thị việc làm</span>
+      </div>
+
+      <!-- Bộ lọc ngành nghề (Tải động từ Collection categories trên MongoDB) -->
+      <div class="category-pills" id="category-pills"></div>
+
+      <!-- Bộ lọc chuyên sâu (Tải động từ Collection perk_tags trên MongoDB) -->
+      <div class="advanced-perk-filters" id="perk-filter-pills"></div>
+
+      <div class="jobs-grid" id="candidate-jobs-grid"></div>
+    </div>
+  </section>
+
+  <!-- BỘ TẠO CV "1-CHẠM" (LIVE PREVIEW) -->
+  <section class="section-block alt-bg" id="cv-builder-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tờ khai hồ sơ CV 1-Chạm</h2>
+          <p class="section-subtitle">Điền thông tin hoặc chọn các cụm từ gợi ý bên dưới. Điểm % Phù hợp trên từng thẻ việc làm sẽ tự động cập nhật theo hồ sơ của bạn.</p>
+        </div>
+      </div>
+
+      <div id="cv-account-status-banner" style="margin-bottom:16px;"></div>
+
+      <div class="cv-builder-wrapper">
+        <div class="cv-form-card">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="cv-name">Họ và tên ứng viên</label>
+              <input type="text" id="cv-name" class="form-control" placeholder="Nhập họ và tên của bạn (VD: Nguyễn Văn An)..." oninput="updateCVPreview()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cv-phone">Số điện thoại liên hệ</label>
+              <input type="text" id="cv-phone" class="form-control" placeholder="Nhập số điện thoại (VD: 0987 654 321)..." oninput="updateCVPreview()" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="cv-title">Vị trí công việc mong muốn</label>
+              <input type="text" id="cv-title" class="form-control" placeholder="Ví dụ: Kỹ thuật viên Lắp ráp / Vận hành máy" oninput="updateCVPreview()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cv-location">Khu vực làm việc</label>
+              <select id="cv-location" class="form-control" onchange="updateCVPreview()">
+                <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cv-exp">Kinh nghiệm làm việc thực tế (Bấm gợi ý để chèn nhanh)</label>
+            <textarea id="cv-exp" rows="3" class="form-control" oninput="updateCVPreview()"></textarea>
+            <div class="quick-fill-chips">
+              <button type="button" class="quick-chip" onclick="appendCVExp('Có kinh nghiệm đứng máy CNC và dây chuyền sản xuất tại KCN.')">+ Đứng máy sản xuất</button>
+              <button type="button" class="quick-chip" onclick="appendCVExp('Chưa có kinh nghiệm nhưng sức khỏe tốt, tiếp thu công việc nhanh.')">+ Mới đi làm, chịu khó</button>
+              <button type="button" class="quick-chip" onclick="appendCVExp('Có 1 năm kinh nghiệm kiểm hàng QC/KCS và đóng gói kho vận.')">+ Kiểm hàng QC / Kho</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cv-skills">Kỹ năng & Ưu điểm (Phân cách bằng dấu phẩy)</label>
+            <input type="text" id="cv-skills" class="form-control" oninput="updateCVPreview()" />
+            <div class="quick-fill-chips">
+              <button type="button" class="quick-chip" onclick="addCVSkill('Chịu được áp lực cao')">+ Chịu áp lực</button>
+              <button type="button" class="quick-chip" onclick="addCVSkill('Làm được ca đêm')">+ Làm ca đêm</button>
+              <button type="button" class="quick-chip" onclick="addCVSkill('Giao tiếp lịch sự')">+ Giao tiếp tốt</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cv-edu">Trình độ học vấn / Chứng chỉ nghề</label>
+            <input type="text" id="cv-edu" class="form-control" oninput="updateCVPreview()" />
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button type="button" class="btn btn-primary" onclick="saveCandidateCV()">
+              Lưu hồ sơ CV
+            </button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">
+              In hoặc tải bản PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung Live Preview dạng tờ giấy hồ sơ chuẩn -->
+        <div class="cv-preview-container">
+          <div class="cv-preview-toolbar">
+            <span style="font-weight:600;">Bản xem trước hồ sơ ứng tuyển</span>
+            <span class="badge badge-verified">Đồng bộ với nút Đặt lịch</span>
+          </div>
+
+          <div class="cv-preview-paper">
+            <div class="cv-paper-header">
+              <div>
+                <div class="cv-paper-name" id="preview-cv-name"></div>
+                <div class="cv-paper-role" id="preview-cv-title"></div>
+                <div class="cv-paper-contact">
+                  <span>Số điện thoại: <strong id="preview-cv-phone"></strong></span>
+                  <span>Khu vực: <strong id="preview-cv-location"></strong></span>
+                </div>
+              </div>
+              <div class="cv-stamp-box">
+                HỒ SƠ XÁC THỰC<br/>VIECLAMVIET
+              </div>
+            </div>
+
+            <div class="cv-paper-section">
+              <div class="cv-paper-section-title">Kinh nghiệm làm việc</div>
+              <div class="cv-paper-content" id="preview-cv-exp"></div>
+            </div>
+
+            <div class="cv-paper-section">
+              <div class="cv-paper-section-title">Kỹ năng & Ưu điểm</div>
+              <div class="cv-skill-tags" id="preview-cv-skills"></div>
+            </div>
+
+            <div class="cv-paper-section" style="margin-bottom:0;">
+              <div class="cv-paper-section-title">Học vấn & Chứng chỉ nghề</div>
+              <div class="cv-paper-content" id="preview-cv-edu"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÔNG CỤ TÍNH LƯƠNG GROSS ↔ NET, THUẾ TNCN & TIỀN TĂNG CA CHUẨN PHÁP LUẬT 2026 -->
+  <section class="section-block" id="salary-calc-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Công cụ tính lương Gross sang Net / Net sang Gross chuẩn 2026</h2>
+          <p class="section-subtitle">Quy đổi hai chiều Lương GROSS ↔ Lương NET, khấu trừ BHXH, BHYT, BHTN, thuế TNCN lũy tiến mới nhất và tiền tăng ca căn cứ đầy đủ văn bản pháp luật hiện hành.</p>
+        </div>
+        <span class="badge badge-verified" id="salary-header-law-badge">Chuẩn NĐ 293/2025, NQ 110/2025 &amp; Luật 109/2025/QH15</span>
+      </div>
+
+      <!-- KHỐI CẤU HÌNH QUY ĐỊNH & NHẬP LIỆU CHUYỂN ĐỔI -->
+      <div class="salary-pro-card">
+        <!-- 1. Chọn kỳ áp dụng quy định pháp luật -->
+        <div class="salary-regime-bar">
+          <span class="salary-regime-title">Áp dụng quy định:</span>
+          <div class="salary-regime-pills" role="radiogroup" aria-label="Chọn giai đoạn quy định tính lương">
+            <button type="button" class="salary-regime-pill" id="regime-btn-2025" onclick="setSalaryRegime('2025')">
+              <span class="regime-radio-dot"></span>
+              <span>Từ 01/07/2025 - 31/12/2025</span>
+            </button>
+            <button type="button" class="salary-regime-pill active" id="regime-btn-2026" onclick="setSalaryRegime('2026')">
+              <span class="regime-radio-dot"></span>
+              <span>Từ 01/01/2026 (Mới nhất)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Căn cứ văn bản pháp luật cụ thể -->
+        <div class="salary-legal-box" id="salary-legal-citations">
+          <p>Áp dụng <strong>mức lương cơ sở mới nhất 2.530.000đ/tháng</strong> có hiệu lực từ ngày 01/07/2026 (Theo <strong>Nghị định số 161/2026/NĐ-CP</strong> của Chính phủ).</p>
+          <p>Áp dụng <button type="button" class="salary-inline-doc-link" onclick="scrollToRegionExplanation()">mức lương tối thiểu vùng</button> mới nhất có hiệu lực từ ngày 01/01/2026 (Theo <strong>Nghị định số 293/2025/NĐ-CP</strong> của Chính phủ).</p>
+          <p>Áp dụng mức <strong>giảm trừ gia cảnh mới nhất 15,5 triệu đồng/tháng</strong> (186 triệu đồng/năm) với người nộp thuế và <strong>6,2 triệu đồng/tháng</strong> với mỗi người phụ thuộc (Căn cứ vào <strong>Điều 1 Nghị quyết số 110/2025/UBTVQH15</strong> của Ủy ban Thường vụ Quốc hội).</p>
+          <p>Căn cứ <strong>Luật Thuế thu nhập cá nhân số 109/2025/QH15, biểu thuế mới</strong> giảm từ 7 xuống <strong>5 bậc</strong> có hiệu lực thi hành từ ngày 01/07/2026. Tuy nhiên, luật chỉ rõ <em>"Các quy định liên quan đến thu nhập từ kinh doanh, từ tiền lương, tiền công của cá nhân cư trú áp dụng từ kỳ tính thuế năm 2026"</em>, nghĩa là phương pháp tính 5 bậc thuế sẽ <strong>áp dụng với thu nhập từ tiền lương, tiền công của cá nhân cư trú từ 01/01/2026</strong>.</p>
+          <p>Tiền lương làm thêm giờ (tăng ca 150%, 200%, 300%) tính theo <strong>Điều 98 Bộ luật Lao động số 45/2019/QH14</strong>; phần chênh lệch trả cao hơn lương ngày thường được <strong>miễn thuế TNCN</strong> theo <strong>Khoản 1 Điều 4 Luật Thuế TNCN</strong>.</p>
+        </div>
+
+        <!-- 3. Dải thông số định mức đang áp dụng -->
+        <div class="salary-stat-strip">
+          <div class="salary-stat-item">
+            <span class="salary-stat-label">Lương cơ sở:</span>
+            <strong class="salary-stat-val" id="stat-base-wage">2.530.000đ</strong>
+          </div>
+          <div class="salary-stat-item">
+            <span class="salary-stat-label">Giảm trừ gia cảnh bản thân:</span>
+            <strong class="salary-stat-val" id="stat-personal-deduct">15.500.000đ</strong>
+          </div>
+          <div class="salary-stat-item">
+            <span class="salary-stat-label">Người phụ thuộc:</span>
+            <strong class="salary-stat-val" id="stat-dep-deduct">6.200.000đ</strong>
+          </div>
+          <div class="salary-stat-item">
+            <span class="salary-stat-label">Lương tối thiểu vùng chọn:</span>
+            <strong class="salary-stat-val" id="stat-region-min">5.310.000đ (Vùng I)</strong>
+          </div>
+        </div>
+
+        <!-- 4. Thanh chọn chiều chuyển đổi rõ ràng (GROSS -> NET hoặc NET -> GROSS) -->
+        <div class="salary-direction-switcher" role="tablist" aria-label="Chọn chiều chuyển đổi lương">
+          <button type="button" class="salary-dir-tab active" id="dir-tab-g2n" onclick="setSalaryDirection('GROSS_TO_NET')">
+            <span class="dir-tab-badge">Chiều xuôi</span>
+            <strong>GROSS &rarr; NET</strong>
+            <span class="dir-tab-sub">Nhập lương tổng Gross, tính lương thực nhận về tay</span>
+          </button>
+          <button type="button" class="salary-dir-tab" id="dir-tab-n2g" onclick="setSalaryDirection('NET_TO_GROSS')">
+            <span class="dir-tab-badge">Chiều ngược</span>
+            <strong>NET &rarr; GROSS</strong>
+            <span class="dir-tab-sub">Nhập lương thực nhận Net, quy đổi ngược ra lương Gross</span>
+          </button>
+        </div>
+
+        <!-- Khung báo lỗi tiếng Việt rõ ràng khi nhập số âm hoặc sai định dạng -->
+        <div class="salary-validation-banner" id="salary-validation-banner" style="display:none;" role="alert"></div>
+
+        <!-- 5. Các ô nhập thông tin tính lương -->
+        <div class="salary-form-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="calc-base-salary" id="calc-income-label">Thu nhập Lương GROSS (VNĐ/tháng):</label>
+            <div class="salary-input-affix">
+              <span class="affix-prefix">₫</span>
+              <input type="number" id="calc-base-salary" class="form-control" value="15000000" min="0" step="500000" placeholder="Ví dụ: 15000000" oninput="calculateWorkerSalary()" />
+              <span class="affix-suffix">(VNĐ)</span>
+            </div>
+            <div class="calc-field-hint" id="calc-income-hint">Đang nhập: 15.000.000 VNĐ/tháng</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="calc-dependents">Số người phụ thuộc:</label>
+            <div class="salary-input-affix">
+              <span class="affix-prefix">👤</span>
+              <input type="number" id="calc-dependents" class="form-control" value="0" min="0" max="20" step="1" placeholder="0" oninput="calculateWorkerSalary()" />
+              <span class="affix-suffix">(Người)</span>
+            </div>
+            <div class="calc-field-hint" id="calc-dep-hint">Giảm trừ gia cảnh người phụ thuộc: 0 đ/tháng</div>
+          </div>
+        </div>
+
+        <!-- 6. Mức lương đóng bảo hiểm & Vùng tối thiểu -->
+        <div class="salary-options-grid">
+          <div class="salary-opt-block">
+            <div class="form-label" style="margin-bottom:8px;">Mức lương đóng bảo hiểm:</div>
+            <div class="salary-ins-row">
+              <label class="salary-radio-opt" onclick="setInsuranceBaseMode('OFFICIAL')">
+                <input type="radio" name="calc-ins-mode" id="ins-mode-official" value="OFFICIAL" checked />
+                <span>Trên lương chính thức</span>
+              </label>
+              <div class="salary-ins-custom-wrap">
+                <label class="salary-radio-opt" onclick="setInsuranceBaseMode('CUSTOM')">
+                  <input type="radio" name="calc-ins-mode" id="ins-mode-custom" value="CUSTOM" />
+                  <span>Khác:</span>
+                </label>
+                <div class="salary-input-affix salary-custom-ins-input">
+                  <span class="affix-prefix">₫</span>
+                  <input type="number" id="calc-custom-ins" class="form-control" value="5310000" min="0" step="100000" disabled oninput="calculateWorkerSalary()" />
+                  <span class="affix-suffix">(VNĐ)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="salary-opt-block">
+            <div class="form-label" style="margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span>Vùng lương tối thiểu:</span>
+              <button type="button" class="salary-explain-btn" onclick="scrollToRegionExplanation()">(Giải thích vùng &amp; mức tối thiểu)</button>
+            </div>
+            <div class="salary-region-radios" role="radiogroup" aria-label="Chọn vùng lương tối thiểu">
+              <label class="salary-region-chip active" id="region-chip-1" onclick="setSalaryRegion('I')">
+                <input type="radio" name="calc-region" value="I" checked />
+                <span><strong>Vùng I</strong> (<span id="reg-val-I">5,31tr</span>)</span>
+              </label>
+              <label class="salary-region-chip" id="region-chip-2" onclick="setSalaryRegion('II')">
+                <input type="radio" name="calc-region" value="II" />
+                <span><strong>Vùng II</strong> (<span id="reg-val-II">4,73tr</span>)</span>
+              </label>
+              <label class="salary-region-chip" id="region-chip-3" onclick="setSalaryRegion('III')">
+                <input type="radio" name="calc-region" value="III" />
+                <span><strong>Vùng III</strong> (<span id="reg-val-III">4,14tr</span>)</span>
+              </label>
+              <label class="salary-region-chip" id="region-chip-4" onclick="setSalaryRegion('IV')">
+                <input type="radio" name="calc-region" value="IV" />
+                <span><strong>Vùng IV</strong> (<span id="reg-val-IV">3,70tr</span>)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cảnh báo tham khảo nếu mức đóng BHXH thấp hơn lương tối thiểu vùng -->
+        <div class="salary-minwage-advisory" id="salary-minwage-advisory" style="display:none;"></div>
+
+        <!-- 7. Khung mở rộng cho Lao động KCN: Phụ cấp & Giờ tăng ca (150%, 200%, 300%) -->
+        <div class="salary-kcn-addon">
+          <button type="button" class="salary-kcn-toggle" id="salary-kcn-toggle-btn" onclick="toggleKcnOvertimeBox()" aria-expanded="false">
+            <span class="kcn-toggle-left">
+              <span class="badge badge-sky">Dành cho Công nhân / Kỹ thuật KCN</span>
+              <strong>Cộng thêm Phụ cấp &amp; Tiền làm thêm giờ (Tăng ca 150% / 200% / 300%)</strong>
+            </span>
+            <span class="kcn-toggle-chevron" id="kcn-toggle-label">+ Mở bảng tính tăng ca</span>
+          </button>
+
+          <div class="salary-kcn-body" id="salary-kcn-body" style="display:none;">
+            <div class="salary-kcn-grid">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="calc-allowance">Phụ cấp ăn ca, xăng xe, nhà trọ (VNĐ)</label>
+                <input type="number" id="calc-allowance" class="form-control" value="0" min="0" step="100000" oninput="calculateWorkerSalary()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="calc-ot-normal">Giờ tăng ca ngày thường (150%)</label>
+                <input type="number" id="calc-ot-normal" class="form-control" value="0" min="0" max="150" step="1" oninput="calculateWorkerSalary()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="calc-ot-sunday">Giờ tăng ca ngày nghỉ tuần (200%)</label>
+                <input type="number" id="calc-ot-sunday" class="form-control" value="0" min="0" max="100" step="1" oninput="calculateWorkerSalary()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="calc-ot-holiday">Giờ tăng ca Lễ / Tết (300%)</label>
+                <input type="number" id="calc-ot-holiday" class="form-control" value="0" min="0" max="80" step="1" oninput="calculateWorkerSalary()" />
+              </div>
+            </div>
+            <div class="calc-field-hint" style="margin-top:8px;">
+              Lưu ý: Đơn giá 1 giờ công chuẩn = Lương chính thức ÷ 208 giờ (26 ngày công × 8 giờ). Phần tiền tăng ca trả cao hơn ngày thường (50%, 100%, 200%) được miễn thuế TNCN theo Khoản 1 Điều 4 Luật Thuế TNCN.
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Hàng nút bấm chuyển đổi chính (như TopCV + Nút đảo chiều thông minh) -->
+        <div class="salary-action-bar">
+          <div class="salary-main-convert-btns">
+            <button type="button" class="btn-convert-salary active" id="btn-action-g2n" onclick="setSalaryDirection('GROSS_TO_NET', true)">
+              GROSS &rarr; NET
+            </button>
+            <button type="button" class="btn-convert-salary" id="btn-action-n2g" onclick="setSalaryDirection('NET_TO_GROSS', true)">
+              NET &rarr; GROSS
+            </button>
+            <button type="button" class="btn-swap-result" onclick="swapSalaryDirectionFromResult()" title="Lấy kết quả vừa tính để quy đổi theo chiều ngược lại">
+              &#8646; Đổi chiều từ kết quả
+            </button>
+          </div>
+
+          <div class="quick-fill-chips" style="margin-top:0;">
+            <span style="font-size:12px; color:var(--ink-muted); font-weight:700; align-self:center;">Mức mẫu nhanh:</span>
+            <button type="button" class="quick-chip" onclick="applySalaryPreset(15000000, 0, 0, 0, { mode: 'GROSS_TO_NET', dependents: 0, region: 'I' })">Văn phòng 15 triệu (Gross→Net)</button>
+            <button type="button" class="quick-chip" onclick="applySalaryPreset(32000000, 0, 0, 0, { mode: 'GROSS_TO_NET', dependents: 1, region: 'I' })">Chuyên viên 32 triệu (1 người phụ thuộc)</button>
+            <button type="button" class="quick-chip" onclick="applySalaryPreset(9500000, 1800000, 30, 8, { mode: 'GROSS_TO_NET', dependents: 0, region: 'I', openKcn: true })">Công nhân KCN (9,5tr + Phụ cấp &amp; 38h tăng ca)</button>
+            <button type="button" class="quick-chip" onclick="applySalaryPreset(20000000, 0, 0, 0, { mode: 'NET_TO_GROSS', dependents: 0, region: 'I' })">Muốn thực nhận 20 triệu (Net→Gross)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KẾT QUẢ QUY ĐỔI & 3 BẢNG DIỄN GIẢI CHI TIẾT CHUẨN TOPCV -->
+      <div class="salary-breakdown-wrapper" id="salary-results-box">
+        <!-- Banner tóm tắt trực quan -->
+        <div class="salary-summary-banner">
+          <div class="salary-summary-top">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="salary-result-mode-pill" id="result-mode-pill">Đang quy đổi: GROSS &rarr; NET</span>
+              <span style="font-size:12.5px; color:var(--ink-muted);" id="result-regime-caption">Áp dụng quy định từ 01/01/2026 (Biểu thuế 5 bậc &bull; Giảm trừ bản thân 15,5 triệu)</span>
+            </div>
+            <button type="button" class="salary-jump-faq-btn" onclick="scrollToId('salary-faq-notes-section')">
+              Xem Bảng ghi chú &amp; Câu hỏi thường gặp &darr;
+            </button>
+          </div>
+
+          <div class="salary-summary-metrics">
+            <div class="salary-metric-box">
+              <span class="metric-label">Lương GROSS (Tổng thu nhập gốc)</span>
+              <strong class="metric-value navy" id="sum-gross-display">15.000.000 đ</strong>
+            </div>
+            <div class="salary-metric-arrow">&minus;</div>
+            <div class="salary-metric-box">
+              <span class="metric-label">Bảo hiểm bắt buộc (10.5%)</span>
+              <strong class="metric-value danger" id="sum-ins-display">- 1.575.000 đ</strong>
+            </div>
+            <div class="salary-metric-arrow">&minus;</div>
+            <div class="salary-metric-box">
+              <span class="metric-label">Thuế TNCN phải nộp</span>
+              <strong class="metric-value amber" id="sum-tax-display">- 0 đ</strong>
+            </div>
+            <div class="salary-metric-arrow">=</div>
+            <div class="salary-metric-box highlight-net">
+              <span class="metric-label" id="sum-net-label">Lương NET thực nhận về tay</span>
+              <strong class="metric-value jade" id="calc-net-result">13.425.000 đ</strong>
+              <span class="metric-sub-extra" id="sum-kcn-extra-badge" style="display:none;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng 1: Diễn giải chi tiết (VNĐ) -->
+        <div class="salary-table-section">
+          <h3 class="salary-table-heading">Diễn giải chi tiết (VNĐ)</h3>
+          <div class="salary-table-scroll">
+            <table class="salary-detail-table">
+              <tbody id="tbody-salary-detail"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bảng 2: (*) Chi tiết thuế thu nhập cá nhân (VNĐ) -->
+        <div class="salary-table-section">
+          <h3 class="salary-table-heading">(*) Chi tiết thuế thu nhập cá nhân (VNĐ)</h3>
+          <div class="salary-table-scroll">
+            <table class="salary-detail-table salary-tax-bracket-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Mức chịu thuế</th>
+                  <th style="text-align:right;">Thuế suất</th>
+                  <th style="text-align:right;">Lương chịu thuế</th>
+                  <th style="text-align:right;">Tiền nộp</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tax-brackets"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bảng 3: Người sử dụng lao động trả (VNĐ) -->
+        <div class="salary-table-section">
+          <h3 class="salary-table-heading">Người sử dụng lao động trả (VNĐ)</h3>
+          <div class="salary-table-scroll">
+            <table class="salary-detail-table">
+              <tbody id="tbody-employer-cost"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG GHI CHÚ GIẢI THÍCH THÔNG SỐ & CÂU HỎI THƯỜNG GẶP (FAQ) -->
+      <div class="salary-notes-faq-wrapper" id="salary-faq-notes-section">
+        <div class="salary-notes-header">
+          <div>
+            <h3 class="salary-notes-main-title">Bảng ghi chú giải thích quy định &amp; Câu hỏi thường gặp</h3>
+            <p class="salary-notes-subtitle">Tra cứu nhanh tỷ lệ đóng bảo hiểm, mức lương tối thiểu vùng tại các Khu công nghiệp và giải đáp thắc mắc thực tế cho người lao động.</p>
+          </div>
+          <span class="badge badge-sky">Cẩm nang Tiền lương &amp; Pháp luật Lao động</span>
+        </div>
+
+        <!-- PHẦN A: 3 BẢNG GHI CHÚ GIẢI THÍCH RÕ RÀNG -->
+        <div class="salary-reference-tables-grid">
+          <!-- Bảng ghi chú 1: Tỷ lệ trích nộp Bảo hiểm bắt buộc & Mức trần -->
+          <div class="salary-ref-card">
+            <div class="salary-ref-card-title">
+              <span class="ref-num-pill">Bảng ghi chú 01</span>
+              <h4>Tỷ lệ trích nộp Bảo hiểm bắt buộc &amp; Mức trần tối đa</h4>
+            </div>
+            <div class="salary-table-scroll">
+              <table class="salary-ref-table">
+                <thead>
+                  <tr>
+                    <th>Khoản bảo hiểm bắt buộc</th>
+                    <th style="text-align:right;">Người lao động đóng</th>
+                    <th style="text-align:right;">Doanh nghiệp đóng</th>
+                    <th style="text-align:right;">Tổng trích nộp</th>
+                    <th>Mức lương trần tính đóng tối đa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bảo hiểm xã hội (BHXH)</strong><br><span class="ref-muted">Hưu trí, tử tuất, ốm đau, thai sản</span></td>
+                    <td style="text-align:right; font-weight:700;">8%</td>
+                    <td style="text-align:right;">17%</td>
+                    <td style="text-align:right; font-weight:700;">25%</td>
+                    <td>Tối đa <strong>20 &times; Lương cơ sở</strong> (50.600.000đ từ 01/07/2026 theo NĐ 161/2026/NĐ-CP; 46.800.000đ kỳ 2025)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>BH Tai nạn lao động – Bệnh nghề nghiệp</strong><br><span class="ref-muted">Quỹ BHTNLĐ-BNN bắt buộc</span></td>
+                    <td style="text-align:right; font-weight:700;">0%</td>
+                    <td style="text-align:right;">0.5%</td>
+                    <td style="text-align:right; font-weight:700;">0.5%</td>
+                    <td>Doanh nghiệp đóng 100%; trần <strong>20 &times; Lương cơ sở</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bảo hiểm y tế (BHYT)</strong><br><span class="ref-muted">Khám chữa bệnh đúng tuyến / thông tuyến</span></td>
+                    <td style="text-align:right; font-weight:700;">1.5%</td>
+                    <td style="text-align:right;">3%</td>
+                    <td style="text-align:right; font-weight:700;">4.5%</td>
+                    <td>Tối đa <strong>20 &times; Lương cơ sở</strong> (50.600.000đ từ 01/07/2026)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bảo hiểm thất nghiệp (BHTN)</strong><br><span class="ref-muted">Trợ cấp thất nghiệp &amp; hỗ trợ học nghề</span></td>
+                    <td style="text-align:right; font-weight:700;">1%</td>
+                    <td style="text-align:right;">1%</td>
+                    <td style="text-align:right; font-weight:700;">2%</td>
+                    <td>Tối đa <strong>20 &times; Lương tối thiểu vùng</strong> (74,0tr – 106,2tr/tháng từ 01/01/2026 theo NĐ 293/2025/NĐ-CP)</td>
+                  </tr>
+                  <tr class="ref-total-row">
+                    <td><strong>TỔNG CỘNG TRÍCH NỘP HÀNG THÁNG</strong></td>
+                    <td style="text-align:right; color:var(--crimson-alert);"><strong>10.5%</strong></td>
+                    <td style="text-align:right; color:var(--cerulean-deep);"><strong>21.5%</strong></td>
+                    <td style="text-align:right; color:var(--ink-navy);"><strong>32.0%</strong></td>
+                    <td>Người lao động bị khấu trừ <strong>10.5%</strong> từ lương đóng BHXH; Doanh nghiệp chi trả thêm <strong>21.5%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng ghi chú 2: Mức lương tối thiểu vùng (Giải thích Vùng I, II, III, IV) -->
+          <div class="salary-ref-card" id="salary-region-note">
+            <div class="salary-ref-card-title">
+              <span class="ref-num-pill">Bảng ghi chú 02</span>
+              <h4>Giải thích Mức lương tối thiểu vùng (Vùng I, II, III, IV) &amp; Địa bàn KCN áp dụng</h4>
+            </div>
+            <div class="salary-table-scroll">
+              <table class="salary-ref-table">
+                <thead>
+                  <tr>
+                    <th>Vùng</th>
+                    <th style="text-align:right;">Từ 01/01/2026<br><span class="ref-th-sub">(NĐ 293/2025/NĐ-CP)</span></th>
+                    <th style="text-align:right;">Giai đoạn 2025<br><span class="ref-th-sub">(NĐ 74/2024/NĐ-CP)</span></th>
+                    <th style="text-align:right;">Trần đóng BHTN 2026<br><span class="ref-th-sub">(20 &times; Tối thiểu vùng)</span></th>
+                    <th>Địa bàn &amp; Khu công nghiệp (KCN) áp dụng phổ biến</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Vùng I</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--jade-trust);">5.310.000 đ</td>
+                    <td style="text-align:right;">4.960.000 đ</td>
+                    <td style="text-align:right; font-weight:600;">106.200.000 đ</td>
+                    <td>Nội/ngoại thành trọng điểm <strong>Hà Nội</strong> (KCN Bắc Thăng Long, Quang Minh), <strong>TP.HCM</strong> (KCN Tân Bình, Khu CNC), <strong>Bình Dương</strong> (KCN VSIP, Sóng Thần, Mỹ Phước), <strong>Đồng Nai</strong> (Biên Hòa, Long Thành, Nhơn Trạch), <strong>Hải Phòng</strong>, <strong>Bắc Ninh</strong> (TP. Bắc Ninh, Từ Sơn, Quế Võ, Yên Phong, Tiên Du).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vùng II</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--jade-trust);">4.730.000 đ</td>
+                    <td style="text-align:right;">4.410.000 đ</td>
+                    <td style="text-align:right; font-weight:600;">94.600.000 đ</td>
+                    <td><strong>Đà Nẵng</strong> (KCN Hòa Khánh), <strong>Cần Thơ</strong>, <strong>Bắc Giang</strong> (Việt Yên, KCN Quang Châu, Vân Trung), <strong>Hưng Yên</strong> (Mỹ Hào, Văn Lâm), <strong>Vĩnh Phúc</strong> (Vĩnh Yên, Bình Xuyên), <strong>Thái Nguyên</strong> (TP. Thái Nguyên, Phổ Yên).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vùng III</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--jade-trust);">4.140.000 đ</td>
+                    <td style="text-align:right;">3.860.000 đ</td>
+                    <td style="text-align:right; font-weight:600;">82.800.000 đ</td>
+                    <td>Các thành phố trực thuộc tỉnh còn lại, thị xã và các huyện công nghiệp đang phát triển tại Hà Nam, Nam Định, Thanh Hóa (ngoài Nghi Sơn), Nghệ An (ngoài TP. Vinh), Quảng Nam, Bình Phước...</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vùng IV</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--jade-trust);">3.700.000 đ</td>
+                    <td style="text-align:right;">3.450.000 đ</td>
+                    <td style="text-align:right; font-weight:600;">74.000.000 đ</td>
+                    <td>Các huyện nông thôn, miền núi, vùng sâu vùng xa và các địa bàn còn lại chưa thuộc Vùng I, II, III trên toàn quốc.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng ghi chú 3: Thuật ngữ & Công thức quy đổi nhanh -->
+          <div class="salary-ref-card">
+            <div class="salary-ref-card-title">
+              <span class="ref-num-pill">Bảng ghi chú 03</span>
+              <h4>Bảng giải thích thuật ngữ, công thức chuyển đổi GROSS &harr; NET &amp; Tăng ca</h4>
+            </div>
+            <div class="salary-table-scroll">
+              <table class="salary-ref-table">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Thuật ngữ / Chỉ tiêu</th>
+                    <th style="width:36%;">Công thức xác định chuẩn</th>
+                    <th>Ý nghĩa thực tế người lao động cần nhớ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Lương GROSS (Lương gộp)</strong></td>
+                    <td><code>Lương cơ bản + Phụ cấp tính BHXH</code></td>
+                    <td>Tổng thu nhập ghi trên hợp đồng <strong>trước khi</strong> trừ 10.5% bảo hiểm và thuế TNCN. Quyền lợi BHXH, thai sản, hưu trí tính trên con số này.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Lương NET (Lương thực nhận)</strong></td>
+                    <td><code>Lương GROSS - Bảo hiểm (10.5%) - Thuế TNCN</code></td>
+                    <td>Số tiền thực tế chuyển vào tài khoản ngân hàng của bạn mỗi tháng (đã hoàn tất nghĩa vụ bảo hiểm và thuế).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Thu nhập chịu thuế TNCN</strong></td>
+                    <td><code>Thu nhập trước thuế - Giảm trừ bản thân - (Số NPT &times; Mức giảm trừ NPT)</code></td>
+                    <td>Từ 01/01/2026: Nếu không có người phụ thuộc, lương GROSS từ <strong>~17.318.000đ/tháng trở xuống</strong> sẽ có Thu nhập chịu thuế = 0đ (<strong>không phải đóng thuế TNCN</strong>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tiền làm thêm giờ (Tăng ca)</strong></td>
+                    <td><code>(Lương giờ &times; 150% hoặc 200% hoặc 300%) &times; Số giờ</code></td>
+                    <td>Căn cứ Điều 98 Bộ luật Lao động 2019: Ngày thường tối thiểu <strong>150%</strong>, ngày nghỉ hàng tuần <strong>200%</strong>, ngày Lễ/Tết <strong>300%</strong>. Phần chênh lệch (50%, 100%, 200%) được <strong>miễn thuế TNCN</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHẦN B: CÂU HỎI THƯỜNG GẶP (FAQ ACCORDION) -->
+        <div class="salary-faq-block">
+          <h4 class="salary-faq-heading">Câu hỏi thường gặp về Lương GROSS – NET, Bảo hiểm &amp; Thuế TNCN</h4>
+
+          <div class="salary-faq-list" id="salary-faq-list">
+            <div class="salary-faq-item open">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="true">
+                <span>1. Lương GROSS và Lương NET khác nhau thế nào? Đi phỏng vấn nên thỏa thuận lương GROSS hay NET?</span>
+                <span class="faq-chevron">&minus;</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p><strong>Lương GROSS</strong> là tổng thu nhập mỗi tháng bao gồm cả khoản trích đóng Bảo hiểm bắt buộc (10.5%) và Thuế TNCN (nếu có). <strong>Lương NET</strong> là số tiền thực lĩnh cuối cùng bạn cầm về tay sau khi doanh nghiệp đã khấu trừ đóng bảo hiểm và thuế thay cho bạn.</p>
+                <p><strong>Lời khuyên cho người lao động:</strong> Nên ưu tiên thỏa thuận <strong>Lương GROSS</strong> và kiểm tra rõ trong Hợp đồng lao động ghi <em>"Đóng BHXH trên 100% lương chính thức"</em> hay <em>"Đóng trên mức tối thiểu vùng"</em>. Khi thỏa thuận lương GROSS minh bạch, chế độ ốm đau, thai sản (hưởng 100% lương bình quân đóng BHXH 6 tháng), tai nạn lao động và trợ cấp thất nghiệp (hưởng 60% lương đóng BHTN) của bạn sẽ được đảm bảo tối đa.</p>
+              </div>
+            </div>
+
+            <div class="salary-faq-item">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="false">
+                <span>2. Cách chuyển đổi ngược từ Lương NET sang Lương GROSS trên công cụ hoạt động như thế nào?</span>
+                <span class="faq-chevron">+</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p>Khi bạn chọn nút <strong>NET &rarr; GROSS</strong> (ví dụ bạn muốn cầm chắc về tay <strong>20.000.000đ/tháng</strong>), hệ thống sẽ giải phương trình ngược quy đổi ra chính xác <strong>Thu nhập trước thuế</strong> (cộng trả lại bậc thuế lũy tiến tương ứng sau giảm trừ gia cảnh) rồi cộng hoàn lại <strong>10.5% Bảo hiểm bắt buộc</strong> (có xét mức trần đóng BHXH/BHYT/BHTN) để tìm ra mức Lương GROSS cần đàm phán với HR (ví dụ với kỳ 2026, 0 người phụ thuộc: để nhận NET <strong>20.000.000đ</strong> thì lương GROSS cần đạt chính xác <strong>22.610.997đ</strong>).</p>
+              </div>
+            </div>
+
+            <div class="salary-faq-item">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="false">
+                <span>3. Quy định mới từ 01/01/2026 (Nghị quyết 110/2025 &amp; Luật Thuế TNCN 109/2025/QH15) giúp người lao động tăng thêm bao nhiêu tiền thực nhận?</span>
+                <span class="faq-chevron">+</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p>Từ kỳ tính thuế <strong>01/01/2026</strong>, người lao động được hưởng lợi kép rất lớn:</p>
+                <ul>
+                  <li><strong>Tăng mạnh mức giảm trừ gia cảnh:</strong> Bản thân tăng từ 11 triệu lên <strong>15,5 triệu đồng/tháng</strong>; mỗi người phụ thuộc tăng từ 4,4 triệu lên <strong>6,2 triệu đồng/tháng</strong>. Như vậy người độc thân có lương GROSS đến <strong>~17,32 triệu/tháng</strong> hoặc người có 1 con nhỏ có lương GROSS đến <strong>~24,24 triệu/tháng</strong> sẽ <strong>không phải nộp đồng thuế TNCN nào</strong>.</li>
+                  <li><strong>Rút gọn biểu thuế từ 7 bậc xuống 5 bậc:</strong> Giãn rộng khoảng cách từng bậc (bậc 1 mở rộng đến 10 triệu chịu 5%; bậc 2 từ 10–30 triệu chỉ chịu 10% thay vì 10%–15%–20% như trước), giúp giảm đáng kể số thuế phải khấu trừ hàng tháng.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="salary-faq-item">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="false">
+                <span>4. Tiền tăng ca (150%, 200%, 300%) và phụ cấp ăn ca, xăng xe tại Khu công nghiệp có phải đóng BHXH và thuế TNCN không?</span>
+                <span class="faq-chevron">+</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p>Theo quy định pháp luật lao động và thuế hiện hành:</p>
+                <ul>
+                  <li><strong>Về Bảo hiểm xã hội:</strong> Tiền làm thêm giờ (tăng ca), tiền thưởng sáng kiến, tiền ăn giữa ca, hỗ trợ xăng xe, điện thoại, đi lại, tiền nhà ở, giữ trẻ... ghi thành mục hỗ trợ riêng <strong>không phải cộng vào quỹ lương tính đóng BHXH bắt buộc</strong>.</li>
+                  <li><strong>Về Thuế TNCN:</strong> Theo Khoản 1 Điều 4 Luật Thuế TNCN, phần tiền lương làm thêm giờ được trả cao hơn so với tiền lương làm việc ban ngày theo giờ hành chính (tức phần chênh lệch <strong>50%</strong> ngày thường, <strong>100%</strong> ngày nghỉ tuần, <strong>200%</strong> ngày Lễ/Tết) được <strong>miễn thuế TNCN hoàn toàn</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="salary-faq-item">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="false">
+                <span>5. Ai được đăng ký làm Người phụ thuộc để giảm trừ gia cảnh 6.200.000đ/người/tháng?</span>
+                <span class="faq-chevron">+</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p>Người phụ thuộc hợp lệ bao gồm: (1) <strong>Con đẻ, con nuôi hợp pháp</strong> dưới 18 tuổi, hoặc trên 18 tuổi đang học đại học, cao đẳng, trung học chuyên nghiệp, dạy nghề (không có thu nhập hoặc thu nhập bình quân tháng không quá 1.000.000đ); (2) <strong>Vợ hoặc chồng</strong> ngoài độ tuổi lao động hoặc trong độ tuổi lao động nhưng bị khuyết tật, không có khả năng lao động; (3) <strong>Cha mẹ đẻ, cha mẹ vợ/chồng</strong> hết tuổi lao động hoặc không có khả năng lao động và không có thu nhập (hoặc thu nhập bình quân tháng từ mọi nguồn không vượt quá 1.000.000đ). Lưu ý: Mỗi người phụ thuộc chỉ được tính giảm trừ 01 lần vào 01 người nộp thuế trong năm tính thuế.</p>
+              </div>
+            </div>
+
+            <div class="salary-faq-item">
+              <button type="button" class="salary-faq-question" onclick="toggleSalaryFaq(this)" aria-expanded="false">
+                <span>6. Khi doanh nghiệp chọn đóng BHXH ở mục "Khác" thấp hơn lương thực tế thì cần lưu ý điều gì?</span>
+                <span class="faq-chevron">+</span>
+              </button>
+              <div class="salary-faq-answer">
+                <p>Một số doanh nghiệp tách thu nhập thành <em>Lương cơ bản đóng BHXH</em> + <em>Các khoản trợ cấp phúc lợi</em>. Bạn cần kiểm tra 02 nguyên tắc bắt buộc: Thứ nhất, mức lương đóng BHXH <strong>tuyệt đối không được thấp hơn Mức lương tối thiểu vùng</strong> nơi bạn làm việc (ví dụ Vùng I từ 01/01/2026 không thấp hơn <strong>5.310.000đ</strong>; đối với lao động đã qua học nghề/đào tạo nghề theo quy chế doanh nghiệp nên đảm bảo quyền lợi tương xứng). Thứ hai, nếu đóng BHXH ở mức thấp, tiền thực nhận hàng tháng có thể nhỉnh hơn một chút nhưng tiền hưởng chế độ Thai sản, Ốm đau, Bảo hiểm thất nghiệp và Lương hưu sau này sẽ thấp theo mức đóng đó.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAM KẾT 3 KHÔNG & QUY CHUẨN BẢO VỆ NGƯỜI LAO ĐỘNG -->
+  <section class="section-block alt-bg" id="commitment-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Cam kết 3 KHÔNG — Bảo vệ quyền lợi Người lao động</h2>
+          <p class="section-subtitle">Mọi tin tuyển dụng và doanh nghiệp trên ViecLamViet đều được kiểm duyệt nghiêm ngặt bởi Trung tâm Quản trị trước khi hiển thị.</p>
+        </div>
+        <span class="badge badge-verified">100% Doanh nghiệp xác thực MST</span>
+      </div>
+
+      <div class="commitment-section-cards">
+        <div class="commitment-detail-card">
+          <div class="commitment-num-badge">01 &bull; KHÔNG THU PHÍ</div>
+          <h3>Không thu bất kỳ khoản phí nào từ ứng viên</h3>
+          <p>Nghiêm cấm mọi hình thức thu phí giữ chỗ, phí môi giới, tiền cọc đồng phục hay phí làm thẻ ra vào cổng KCN. Phát hiện vi phạm khóa vĩnh viễn doanh nghiệp.</p>
+        </div>
+        <div class="commitment-detail-card">
+          <div class="commitment-num-badge">02 &bull; KHÔNG VIỆC ẢO</div>
+          <h3>Không môi giới trá hình, đa cấp hoặc việc ảo</h3>
+          <p>100% nhà tuyển dụng phải đối chiếu Mã số thuế (MST) và địa chỉ nhà máy/văn phòng thực tế. Lịch phỏng vấn được xác nhận trực tiếp với Phòng Nhân sự (HR).</p>
+        </div>
+        <div class="commitment-detail-card">
+          <div class="commitment-num-badge">03 &bull; KHÔNG MẬP MỜ LƯƠNG</div>
+          <h3>Không ghi "Lương thỏa thuận" chung chung</h3>
+          <p>Tất cả tin đăng bắt buộc công khai mức lương tối thiểu – tối đa bằng con số cụ thể, kèm rõ phụ cấp ăn ca, xăng xe, chuyên cần và hệ số tăng ca.</p>
+        </div>
+      </div>
+
+      <div class="commitment-protection-banner">
+        <div style="min-width:0;">
+          <div style="font-size:12px; font-weight:800; color:var(--cerulean-primary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;">
+            Cơ chế Giám sát & Bảo vệ Ứng viên 24/7
+          </div>
+          <h3 style="font-size:17px; font-weight:800; color:var(--ink-navy); margin-bottom:6px;">
+            Phát hiện nhà tuyển dụng thu phí hoặc sai mức lương niêm yết?
+          </h3>
+          <p style="font-size:13.5px; color:var(--ink-body); max-width:68ch;">
+            Bấm nút <strong>"Báo cáo"</strong> ngay trên thẻ tin tuyển dụng hoặc gửi phản ánh bên dưới. Ban Kiểm duyệt ViecLamViet sẽ xác minh và khóa tài khoản doanh nghiệp vi phạm trong vòng 2 giờ làm việc.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; min-width:0;" id="banner-report-action-wrap">
+          <button type="button" class="btn btn-danger-soft" id="banner-report-3k-btn" onclick="openReportModal()">
+            Báo cáo tin vi phạm 3 KHÔNG
+          </button>
+          <button type="button" class="btn btn-outline" onclick="scrollToId('jobs-section')">
+            Xem việc làm đã xác thực MST
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px; color:var(--ink-muted);">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="color:var(--ink-navy); font-weight:800;"><span style="color:#0284c7;">ViecLam</span>Viet</strong>
+        <span>&bull; Việc Thật • Lương Thật — Cổng tuyển dụng minh bạch cho người lao động Việt Nam</span>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <a href="./dang-nhap/index.html" style="color:var(--cerulean-primary); font-weight:600;">Đăng nhập / Đăng ký</a>
+        <span>Cam kết 3 KHÔNG: Không thu phí · Không việc ảo · Lương minh bạch</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL XEM CHI TIẾT VIỆC LÀM & ĐÁNH GIÁ DOANH NGHIỆP -->
+  <div class="modal-backdrop" id="modal-job-detail">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-header">
+        <div class="modal-title" id="detail-modal-title">Chi tiết việc làm</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-job-detail')">×</button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+      <div class="modal-footer" id="detail-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- KHUNG CHAT NỔI GÓC DƯỚI BÊN PHẢI MÀN HÌNH (FLOATING HR MESSENGER WIDGET) -->
+  <div class="floating-chat-widget" id="floating-chat-widget">
+    <!-- Nút thu gọn sát góc dưới phải -->
+    <button type="button" class="floating-chat-launcher" id="floating-chat-launcher" onclick="handleFloatingChatLauncherClick()" title="Mở Hộp thư Chat trực tiếp với Nhân sự (HR)">
+      <span class="fchat-launcher-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="fchat-online-dot"></span>
+      </span>
+      <span class="fchat-launcher-text" id="fchat-launcher-text">Chat với HR</span>
+      <span class="fchat-launcher-badge" id="fchat-launcher-badge" style="display:none;">0</span>
+    </button>
+
+    <!-- Khung mở rộng vừa phải ngay góc dưới bên phải (2 màn hình trượt qua lại) -->
+    <div class="floating-chat-box" id="floating-chat-box" aria-hidden="true">
+      <div class="fchat-slider" id="fchat-slider">
+        <!-- MÀN HÌNH 1: DANH SÁCH NHỮNG NGƯỜI / PHÒNG NHÂN SỰ ĐANG NHẮN TIN -->
+        <div class="fchat-screen fchat-screen-list">
+          <div class="fchat-header">
+            <div style="min-width:0;">
+              <div class="fchat-header-title" id="fchat-list-title">💬 Hộp thư Chat với HR</div>
+              <div class="fchat-header-sub" id="fchat-list-subtitle">● Chọn cuộc trò chuyện để phản hồi trực tiếp</div>
+            </div>
+            <button type="button" class="fchat-icon-btn" onclick="toggleFloatingChatWidget(false)" title="Thu nhỏ khung chat">—</button>
+          </div>
+
+          <div class="fchat-search-box">
+            <input type="text" id="fchat-search-input" class="fchat-search-input" placeholder="🔍 Tìm tên công ty, vị trí trao đổi..." oninput="renderFloatingChatWidget()" />
+          </div>
+
+          <div class="fchat-list-body" id="fchat-threads-container"></div>
+        </div>
+
+        <!-- MÀN HÌNH 2: GIAO DIỆN TRÒ CHUYỆN 2 CHIỀU CỦA CẢ 2 -->
+        <div class="fchat-screen fchat-screen-conv">
+          <div class="fchat-header">
+            <button type="button" class="fchat-back-btn" onclick="backToFloatingChatList()" title="Quay lại danh sách người nhắn tin">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <div style="min-width:0; flex:1;">
+              <div class="fchat-header-title" id="chat-modal-title">Phòng Nhân sự</div>
+              <div class="fchat-header-sub" id="fchat-conv-subtitle">● HR đang trực tuyến</div>
+            </div>
+            <button type="button" class="fchat-icon-btn" onclick="toggleFloatingChatWidget(false)" title="Thu nhỏ khung chat">—</button>
+          </div>
+
+          <!-- Thanh ngữ cảnh công việc + Tác vụ nhanh Gửi CV 1-Chạm & Đặt lịch PV -->
+          <div class="fchat-job-context-bar" id="fchat-job-context-bar">
+            <span class="fchat-job-context-text" id="fchat-job-salary-tag">💰 Lương 12–16 triệu</span>
+            <div class="fchat-job-context-actions" id="fchat-context-actions">
+              <button type="button" class="fchat-context-btn" onclick="sendCandidateCVInChat()" title="Đính kèm & gửi Hồ sơ CV 1-Chạm vào cuộc trò chuyện">📎 Gửi CV</button>
+              <button type="button" class="fchat-context-btn primary" onclick="openScheduleFromFloatingChat()" title="Đặt lịch phỏng vấn vị trí này">📅 Đặt lịch</button>
+            </div>
+          </div>
+
+          <input type="hidden" id="chat-job-id" />
+          <input type="hidden" id="chat-cand-id" />
+
+          <div class="fchat-messages-area" id="chat-messages-container"></div>
+
+          <div class="fchat-quick-chips" id="fchat-quick-chips">
+            <button type="button" class="fchat-chip" onclick="sendQuickChatMsg('Cho em hỏi công ty có xe đưa đón hoặc ký túc xá không ạ?')">Xe đưa đón / KTX?</button>
+            <button type="button" class="fchat-chip" onclick="sendQuickChatMsg('Em đi phỏng vấn cần chuẩn bị giấy tờ gì ạ?')">Giấy tờ PV?</button>
+            <button type="button" class="fchat-chip" onclick="sendQuickChatMsg('Vị trí này có nhận người mới chưa có kinh nghiệm không ạ?')">Cần kinh nghiệm?</button>
+          </div>
+
+          <form class="fchat-input-form" onsubmit="submitCandidateChatMessage(event)">
+            <input type="text" id="chat-input-text" class="fchat-input" placeholder="Nhập tin nhắn gửi HR..." required />
+            <button type="submit" class="fchat-send-btn" title="Gửi tin nhắn">Gửi</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐẶT LỊCH ỨNG TUYỂN -->
+  <div class="modal-backdrop" id="modal-schedule">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Đặt lịch phỏng vấn</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-schedule')">×</button>
+      </div>
+      <form onsubmit="submitCandidateSchedule(event)">
+        <div class="modal-body">
+          <input type="hidden" id="sched-job-id" />
+          <div style="background:var(--sky-canvas); border:1px solid var(--line-sky); padding:12px 14px; border-radius:var(--radius-sm); margin-bottom:16px;">
+            <div style="font-size:12px; color:var(--ink-muted); font-weight:600;">Vị trí đăng ký phỏng vấn</div>
+            <div id="sched-job-title-display" style="font-size:16px; font-weight:700; color:var(--ink-navy); margin-top:2px;"></div>
+            <div id="sched-job-company-display" style="font-size:13px; color:var(--ink-body);"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="sched-cand-name">Họ và tên ứng viên</label>
+              <input type="text" id="sched-cand-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sched-cand-phone">Số điện thoại nhận lịch</label>
+              <input type="text" id="sched-cand-phone" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sched-date">Ngày phỏng vấn mong muốn</label>
+            <input type="date" id="sched-date" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Khung giờ rảnh của bạn</label>
+            <div class="slot-options-grid">
+              <label class="radio-card-label selected" onclick="selectRadioCard(this)">
+                <input type="radio" name="sched-slot" value="Ca Sáng (08:30 - 11:00)" checked />
+                <strong style="font-size:13px;">Ca Sáng</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">08:30 – 11:00</span>
+              </label>
+              <label class="radio-card-label" onclick="selectRadioCard(this)">
+                <input type="radio" name="sched-slot" value="Ca Chiều (14:00 - 16:30)" />
+                <strong style="font-size:13px;">Ca Chiều</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">14:00 – 16:30</span>
+              </label>
+              <label class="radio-card-label" onclick="selectRadioCard(this)">
+                <input type="radio" name="sched-slot" value="Ngoài giờ tan ca (18:00 - 20:00)" />
+                <strong style="font-size:13px;">Ngoài giờ tan ca</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">18:00 – 20:00</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Hình thức trao đổi</label>
+            <div class="form-row-2">
+              <label class="radio-card-label selected" onclick="selectRadioCard(this)">
+                <input type="radio" name="sched-mode" value="Phỏng vấn trực tuyến (Online)" checked />
+                <strong style="font-size:13px;">Phỏng vấn trực tuyến</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">Trao đổi từ xa, tiết kiệm đi lại</span>
+              </label>
+              <label class="radio-card-label" onclick="selectRadioCard(this)">
+                <input type="radio" name="sched-mode" value="Trực tiếp tại Công ty / Nhà máy" />
+                <strong style="font-size:13px;">Gặp trực tiếp tại công ty</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">Tham quan nơi làm việc</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-schedule')">Đóng</button>
+          <button type="submit" class="btn btn-primary">Đặt lịch phỏng vấn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL BÁO CÁO VI PHẠM (CHỈ DÀNH CHO NGƯỜI LAO ĐỘNG ĐÃ ĐĂNG NHẬP) -->
+  <div class="modal-backdrop" id="modal-report">
+    <div class="modal-dialog">
+      <div class="modal-header" style="background:var(--crimson-bg);">
+        <div>
+          <div class="modal-title" style="color:var(--crimson-alert);">Báo cáo tin vi phạm cam kết 3 KHÔNG</div>
+          <div style="font-size:11.5px; color:#9f1239; font-weight:600;">Chỉ tiếp nhận từ tài khoản Người lao động xác thực — Xử lý trong 2 giờ</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-report')">×</button>
+      </div>
+      <form onsubmit="submitCandidateReport(event)">
+        <div class="modal-body">
+          <div id="report-verified-candidate-box" style="background:#ecfdf5; border:1px solid #a7f3d0; padding:10px 14px; border-radius:var(--radius-sm); margin-bottom:14px; font-size:12.5px; color:#065f46;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="report-job-select">Tin tuyển dụng / Doanh nghiệp cần phản ánh</label>
+            <select id="report-job-select" class="form-control" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="report-reason">Nhóm hành vi vi phạm 3 KHÔNG</label>
+            <select id="report-reason" class="form-control">
+              <option value="Yêu cầu đóng phí đặt cọc / tiền đồng phục">1. Yêu cầu nộp phí đặt cọc, phí giữ chỗ hoặc tiền đồng phục</option>
+              <option value="Mức lương thực tế không minh bạch như tin đăng">2. Mức lương thực tế sai lệch hoặc thấp hơn niêm yết</option>
+              <option value="Dấu hiệu môi giới việc ảo / Đa cấp">3. Dấu hiệu môi giới việc ảo, lừa đảo hoặc đa cấp</option>
+              <option value="Thu phí làm thẻ KCN / Giữ giấy tờ gốc trái phép">4. Thu tiền làm thẻ ra vào KCN hoặc giữ giấy tờ gốc trái quy định</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="report-detail">Chi tiết sự việc thực tế</label>
+            <textarea id="report-detail" rows="3" class="form-control" placeholder="Mô tả rõ sự việc bạn gặp phải (tối thiểu 15 ký tự): thời điểm liên hệ, người trao đổi, khoản phí bị yêu cầu hoặc mức lương bị báo sai..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-report')">Hủy</button>
+          <button type="submit" class="btn btn-danger-soft">Gửi báo cáo xác thực</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL YÊU CẦU ĐĂNG NHẬP KHI KHÁCH VÃNG LAI THAO TÁC CHỨC NĂNG CÁ NHÂN -->
+  <div class="modal-backdrop" id="modal-auth-required">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <div class="modal-title" id="auth-req-modal-title">Dành cho Người lao động đã đăng nhập</div>
+          <div style="font-size:12px; color:var(--cerulean-primary); font-weight:600;">Bảo mật hồ sơ CV, lịch phỏng vấn &amp; tin nhắn riêng tư</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-auth-required')">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="auth-req-modal-desc" style="font-size:14px; color:var(--ink-body); line-height:1.58; margin-bottom:14px;">
+          Bạn đang xem trang ở chế độ <strong>Khách vãng lai</strong>. Vui lòng đăng nhập hoặc tạo tài khoản mới để sử dụng tính năng này.
+        </p>
+
+        <div style="background:var(--sky-canvas); border:1px solid var(--line-sky); border-radius:12px; padding:12px 14px; font-size:13px; color:var(--ink-body); display:grid; gap:7px;">
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span style="color:var(--jade-trust); font-weight:800;">✓</span>
+            <span>Lưu trữ riêng tư Hồ sơ CV 1-Chạm &amp; danh sách việc làm yêu thích.</span>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span style="color:var(--jade-trust); font-weight:800;">✓</span>
+            <span>Nhắn tin trực tiếp 2 chiều và đặt lịch phỏng vấn với Phòng Nhân sự (HR).</span>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span style="color:var(--jade-trust); font-weight:800;">✓</span>
+            <span>Miễn phí 100% trọn đời theo Cam kết 3 KHÔNG bảo vệ người lao động.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-auth-required')">Để sau</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <a href="./dang-nhap/index.html" class="btn btn-soft btn-sm">Đăng nhập</a>
+          <a href="./dang-nhap/index.html?tab=register" class="btn btn-primary btn-sm">Đăng ký ngay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG TIN TÀI KHOẢN CÁ NHÂN NGƯỜI LAO ĐỘNG -->
+  <div class="modal-backdrop" id="modal-candidate-account">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Thông tin Tài khoản Cá nhân</div>
+          <div style="font-size:12px; color:var(--jade-trust); font-weight:600;">Quản lý thông tin đăng nhập, số điện thoại liên hệ & khu vực tìm việc</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-candidate-account')">×</button>
+      </div>
+      <form onsubmit="saveCandidateAccountProfile(event)">
+        <div class="modal-body">
+          <div style="display:flex; align-items:center; gap:14px; background:var(--sky-canvas); border:1px solid var(--line-sky); padding:12px 16px; border-radius:12px; margin-bottom:16px;">
+            <div class="cand-avatar-circle lg" id="acct-modal-avatar">AN</div>
+            <div style="min-width:0;">
+              <div style="font-size:15px; font-weight:800; color:var(--ink-navy);" id="acct-modal-display-name">Nguyễn Văn An</div>
+              <div style="font-size:12px; color:var(--ink-muted);" id="acct-modal-display-id">Mã tài khoản: USR-CAND-1 &bull; Đã xác thực</div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="acct-edit-name">Họ và tên người lao động</label>
+              <input type="text" id="acct-edit-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="acct-edit-phone">Số điện thoại đăng nhập</label>
+              <input type="text" id="acct-edit-phone" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="acct-edit-email">Địa chỉ Email</label>
+              <input type="email" id="acct-edit-email" class="form-control" placeholder="vidu@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="acct-edit-location">Khu vực làm việc ưu tiên</label>
+              <select id="acct-edit-location" class="form-control">
+                <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:4px;">
+            <label class="form-label" for="acct-edit-password">Đổi mật khẩu mới (Để trống nếu giữ nguyên — Cần Chữ Hoa + Ký tự đặc biệt)</label>
+            <div class="pw-input-wrap">
+              <input type="password" id="acct-edit-password" class="form-control" placeholder="Ví dụ: ViecLam@2026 (Để trống nếu không đổi)..." oninput="renderPasswordRulesChecklist('acct-edit-password', 'acct-cand-pw-checklist')" />
+              <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('acct-edit-password', this)" title="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
+            </div>
+            <div class="pw-checklist-box" id="acct-cand-pw-checklist"></div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-candidate-account')">Đóng</button>
+          <button type="submit" class="btn btn-primary">Lưu cập nhật tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./shared/store.js"></script>
+  <script src="./candidate.js"></script>
+</body>
+</html>

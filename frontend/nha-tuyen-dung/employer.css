@@ -1,0 +1,524 @@
+/* ==========================================================================
+   NHA-TUYEN-DUNG/EMPLOYER.CSS — GIAO DIỆN DÀNH RIÊNG CHO DOANH NGHIỆP
+   ========================================================================== */
+
+.employer-welcome-banner {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 60%, #ecfdf5 100%);
+  border: 1.5px solid var(--line-sky);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.employer-filter-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emp-cand-search-wrap {
+  min-width: 240px;
+}
+
+.emp-cand-search-input {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-radius: 99px;
+}
+
+.employer-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.employer-filter-bar .btn.active-filter {
+  background: var(--cerulean-primary);
+  color: #ffffff;
+  border-color: var(--cerulean-primary);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+/* ==========================================================================
+   HỘP THƯ CHAT 2 CHIỀU GIỮA HR & ỨNG VIÊN (HR MESSENGER)
+   ========================================================================== */
+.hr-messenger-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 480px;
+  background: #ffffff;
+}
+
+.hr-messenger-sidebar {
+  border-right: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.hr-messenger-sidebar-head {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hr-thread-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 440px;
+}
+
+.hr-thread-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  font-family: inherit;
+  display: block;
+}
+
+.hr-thread-item:hover {
+  background: #f0f9ff;
+}
+
+.hr-thread-item.active {
+  background: #e0f2fe;
+  border-left: 4px solid var(--cerulean-primary);
+}
+
+.hr-thread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.hr-thread-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-navy);
+}
+
+.hr-thread-job {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cerulean-deep);
+  margin-bottom: 4px;
+}
+
+.hr-thread-preview {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hr-messenger-main {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.hr-messenger-active-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.hr-messenger-messages {
+  flex: 1;
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+  max-height: 310px;
+  min-height: 240px;
+  padding: 16px 18px;
+}
+
+.hr-messenger-input-bar {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  gap: 10px;
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .hr-messenger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-messenger-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .hr-thread-list {
+    max-height: 210px;
+  }
+}
+
+/* ==========================================================================
+   MENU CHỌN NHIỀU QUYỀN LỢI & PHỤ CẤP (MULTI-SELECT DROPDOWN CHO HR)
+   ========================================================================== */
+.perks-multiselect-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.perks-multiselect-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.perks-multiselect-trigger:hover {
+  border-color: var(--cerulean-primary);
+}
+
+.perks-multiselect-trigger.open {
+  border-color: var(--cerulean-primary);
+  box-shadow: 0 0 0 3.5px rgba(14, 165, 233, 0.16);
+}
+
+.perks-trigger-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-navy);
+  font-weight: 500;
+}
+
+.perks-trigger-summary.is-placeholder {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.perks-trigger-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.perks-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--cerulean-soft);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.perks-chevron-icon {
+  color: var(--ink-body);
+  transition: transform 0.18s ease;
+}
+
+.perks-multiselect-trigger.open .perks-chevron-icon {
+  transform: rotate(180deg);
+  color: var(--cerulean-primary);
+}
+
+.perks-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--cerulean-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.16);
+  z-index: 1250;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.perks-dropdown-menu.open {
+  display: flex;
+}
+
+.perks-dropdown-head {
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--sky-wash) 0%, #f0f9ff 100%);
+  border-bottom: 1px solid var(--line-sky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.perks-dropdown-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-navy);
+}
+
+.perks-dropdown-quick-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.perks-quick-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cerulean-primary);
+  cursor: pointer;
+}
+
+.perks-quick-link:hover {
+  text-decoration: underline;
+}
+
+.perks-quick-link.danger {
+  color: var(--crimson-alert);
+}
+
+.perks-options-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 12px;
+  max-height: 245px;
+  overflow-y: auto;
+  background: #ffffff;
+}
+
+.perk-option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-hairline);
+  background: var(--surface-subtle);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-body);
+  line-height: 1.35;
+  transition: all 0.14s ease;
+  user-select: none;
+  min-width: 0;
+}
+
+.perk-option-item:hover {
+  border-color: var(--cerulean-primary);
+  background: #f0f9ff;
+}
+
+.perk-option-item.checked {
+  border-color: var(--jade-border);
+  background: var(--jade-bg);
+  color: #065f46;
+}
+
+.perk-option-item input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  accent-color: var(--jade-trust);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.perk-option-label-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.perks-custom-add-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #f8fafc;
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.perks-custom-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.perks-selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.perk-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--sky-wash);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+  line-height: 1.3;
+}
+
+.perk-selected-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perk-chip-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  border: none;
+  background: rgba(2, 132, 199, 0.14);
+  color: var(--cerulean-deep);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.perk-chip-remove-btn:hover {
+  background: var(--crimson-alert);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .perks-options-list {
+    grid-template-columns: 1fr;
+    max-height: 220px;
+  }
+}
+
+/* ==========================================================================
+   ĐỀ XUẤT NGÀNH NGHỀ / KHU CÔNG NGHIỆP MỚI CHỜ ADMIN DUYỆT (EMPLOYER PORTAL)
+   ========================================================================== */
+.form-label-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.catalog-propose-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line-sky);
+  background: var(--sky-wash);
+  color: var(--cerulean-deep);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.catalog-propose-link-btn:hover {
+  background: var(--cerulean-soft);
+  border-color: var(--cerulean-primary);
+}
+
+.emp-proposal-notice-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.emp-proposal-history-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+}
+
+.emp-proposal-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: 12.5px;
+}
+
+.emp-proposal-history-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}

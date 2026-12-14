@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập & Đăng ký tài khoản — ViecLamViet</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230284C7'/%3E%3Crect x='11' y='16' width='26' height='19' rx='4' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M18 16v-2.5A2.5 2.5 0 0 1 20.5 11h7A2.5 2.5 0 0 1 30 13.5V16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/global.css" />
+  <link rel="stylesheet" href="./auth.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- Thanh điều hướng mỏng của trang Đăng nhập -->
+  <header class="auth-top-nav">
+    <div class="container auth-top-nav-inner">
+      <a href="../index.html" class="vieclamviet-logo" title="ViecLamViet — Việc Thật • Lương Thật">
+        <svg class="vieclamviet-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="vlvGradAuth" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22D3EE" />
+              <stop offset="45%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="13" fill="url(#vlvGradAuth)" />
+          <path d="M19 16.5V14.2C19 12.985 19.985 12 21.2 12H26.8C28.015 12 29 12.985 29 14.2V16.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="11.5" y="16.5" width="25" height="18.5" rx="4" stroke="white" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M12 24.2C15.8 26.8 19.8 28 24 28C28.2 28 32.2 26.8 36 24.2" stroke="white" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="24" cy="22.4" r="1.6" fill="white" />
+        </svg>
+        <div class="vieclamviet-logo-text">
+          <div class="vieclamviet-logo-wordmark">
+            <span class="part-vieclam">ViecLam</span><span class="part-viet">Viet</span>
+          </div>
+          <span class="vieclamviet-logo-tagline">VIỆC THẬT &bull; LƯƠNG THẬT</span>
+        </div>
+      </a>
+
+      <div class="auth-top-actions">
+        <button type="button" class="btn-demo-mode-toggle" id="btn-toggle-demo-panel" onclick="toggleDemoPanelVisibility()" title="Ẩn hoặc hiện danh sách tài khoản mẫu khi thuyết trình">
+          🧪 Ẩn tài khoản mẫu Demo
+        </button>
+        <a href="../index.html" class="btn btn-outline btn-sm">← Quay lại Trang chủ tìm việc</a>
+      </div>
+    </div>
+    <div class="header-scroll-progress" id="scroll-progress-bar"></div>
+  </header>
+
+  <main class="auth-gateway-section">
+    <div class="container">
+      <div class="auth-header-box">
+        <h1 style="font-size:28px; font-weight:800; color:var(--ink-navy); line-height:1.25; letter-spacing:-0.02em;">
+          Đăng nhập hoặc tạo tài khoản mới
+        </h1>
+        <p style="font-size:14.5px; color:var(--ink-body); margin-top:6px;">
+          Sau khi đăng nhập, hệ thống tự động nhận diện vai trò tài khoản (Người tìm việc, Doanh nghiệp hoặc Quản trị viên) để chuyển đến trang làm việc tương ứng.
+        </p>
+      </div>
+
+      <div class="auth-grid">
+        <!-- CỘT TRÁI: FORM ĐĂNG NHẬP, MÃ OTP GMAIL THẬT, GOOGLE OAUTH THẬT & ĐĂNG KÝ -->
+        <div class="auth-card">
+          <div class="auth-tabs-header">
+            <button type="button" class="auth-tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">
+              Đăng nhập
+            </button>
+            <button type="button" class="auth-tab-btn" id="tab-register-btn" onclick="switchAuthTab('register')">
+              Đăng ký tài khoản
+            </button>
+          </div>
+
+          <div class="auth-card-body">
+            <!-- KHỐI ĐĂNG NHẬP (MẬT KHẨU + OTP GMAIL THẬT + GOOGLE OAUTH 2.0 THẬT) -->
+            <div id="login-tab-wrapper">
+              <!-- Lịch sử tài khoản đã ghi nhớ trên trình duyệt này -->
+              <div class="remembered-accounts-box" id="remembered-accounts-box" style="display:none;">
+                <div class="remembered-box-header">
+                  <span>📌 Tài khoản đã ghi nhớ trên thiết bị này</span>
+                  <span style="font-weight:500;">Chạm để vào ngay</span>
+                </div>
+                <div class="remembered-chips-list" id="remembered-chips-list"></div>
+              </div>
+
+              <!-- Thanh chuyển phương thức: Mật khẩu (Email/SĐT) hoặc Mã OTP qua Gmail -->
+              <div class="login-method-switch" role="tablist" aria-label="Chọn phương thức đăng nhập">
+                <button type="button" class="login-method-btn active" id="btn-method-pw" onclick="switchLoginMethod('password')">
+                  🔑 Dùng mật khẩu
+                </button>
+                <button type="button" class="login-method-btn" id="btn-method-otp" onclick="switchLoginMethod('otp')">
+                  📧 Mã OTP Gmail
+                </button>
+              </div>
+
+              <!-- PHƯƠNG THỨC 1: FORM ĐĂNG NHẬP MẬT KHẨU (EMAIL HOẶC SỐ ĐIỆN THOẠI) -->
+              <form id="form-login" novalidate onsubmit="handleLoginSubmit(event)">
+                <div class="login-lockout-banner" id="login-lockout-banner" role="alert"></div>
+                <div class="login-attempts-hint" id="login-attempts-hint"></div>
+
+                <div class="form-group">
+                  <label class="form-label" for="login-id">Email hoặc Số điện thoại</label>
+                  <input type="text" id="login-id" class="form-control" value="an.nguyen@gmail.com" placeholder="Nhập email hoặc số điện thoại (VD: 0987654321)..." />
+                </div>
+
+                <div class="form-group" style="margin-bottom:10px;">
+                  <label class="form-label" for="login-password">Mật khẩu</label>
+                  <div class="pw-input-wrap">
+                    <input type="password" id="login-password" class="form-control" value="ViecLam@2026" placeholder="Nhập mật khẩu (VD: ViecLam@2026)..." />
+                    <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('login-password', this)" title="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
+                  </div>
+                  <div class="capslock-warning-bar" id="login-capslock-warn">
+                    <span>⚠️</span>
+                    <span>Phím viết hoa (Caps Lock) đang bật — hãy kiểm tra kỹ ký tự mật khẩu.</span>
+                  </div>
+                </div>
+
+                <div class="auth-utility-row">
+                  <label class="remember-label" for="login-remember-chk">
+                    <input type="checkbox" id="login-remember-chk" checked style="width:16px; height:16px; accent-color:var(--cerulean-primary);" />
+                    <span>Ghi nhớ trên thiết bị này</span>
+                  </label>
+                  <button type="button" class="forgot-pw-link" id="btn-forgot-password" onclick="openForgotPasswordModal()">
+                    Quên mật khẩu?
+                  </button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-login-submit" style="width:100%;">
+                  Đăng nhập
+                </button>
+              </form>
+
+              <!-- PHƯƠNG THỨC 2: FORM ĐĂNG NHẬP KHÔNG MẬT KHẨU BẰNG MÃ OTP GMAIL THẬT -->
+              <form id="form-otp-login" style="display:none;" novalidate onsubmit="handleOtpLoginSubmit(event)">
+                <div style="padding:10px 12px; border-radius:10px; background:var(--sky-canvas); border:1px solid var(--line-sky); font-size:12.5px; color:var(--ink-body); margin-bottom:14px;">
+                  Dành cho Người lao động hoặc Nhân sự không nhớ mật khẩu: Nhập địa chỉ Email tài khoản để nhận mã xác thực 6 chữ số gửi trực tiếp về hộp thư Gmail.
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="otp-login-email">Địa chỉ Email nhận mã OTP</label>
+                  <div class="otp-request-row">
+                    <input type="email" id="otp-login-email" class="form-control" value="an.nguyen@gmail.com" placeholder="VD: tenban@gmail.com" />
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-send-login-otp" style="flex-shrink:0; white-space:nowrap;" onclick="handleSendLoginOtp()">
+                      Nhận mã OTP
+                    </button>
+                  </div>
+                </div>
+
+                <div class="otp-sim-banner" id="login-otp-sim-banner"></div>
+
+                <div class="form-group">
+                  <label class="form-label" for="otp-login-code">Mã xác thực OTP từ hộp thư Gmail (6 chữ số)</label>
+                  <input type="text" id="otp-login-code" class="form-control" inputmode="numeric" maxlength="6" placeholder="Nhập 6 chữ số OTP trong thư Gmail..." style="letter-spacing:0.16em; font-weight:700;" />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-otp-login" style="width:100%;">
+                  Xác nhận OTP &amp; Đăng nhập
+                </button>
+              </form>
+
+              <!-- ĐĂNG NHẬP BẰNG TÀI KHOẢN GOOGLE (GMAIL OAUTH 2.0 THẬT) -->
+              <div class="auth-divider">Hoặc xác thực nhanh bằng Gmail</div>
+              <div class="social-auth-single">
+                <button type="button" class="btn-social-auth" id="btn-social-google" onclick="handleRealGoogleOAuthClick()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;">
+                    <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.8 9.1-9.2 0-.6-.1-1.1-.2-1.6H12z"/>
+                    <path fill="#34A853" d="M3.6 7.4l3.2 2.4C7.7 7.8 9.7 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 8.3 2.5 5.1 4.6 3.6 7.4z"/>
+                    <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-2.9-2.4c-.8.6-1.9 1-3.4 1-3.7 0-5.1-2.5-5.4-3.7l-3.2 2.5c1.6 3 4.8 4.9 8.6 4.9z"/>
+                    <path fill="#4285F4" d="M21.1 12.3c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.3-1.1 2.4-2 3.1l2.9 2.4c1.7-1.6 2.8-4 2.8-7.8z"/>
+                  </svg>
+                  <span>Đăng nhập bằng tài khoản Google (Gmail)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FORM ĐĂNG KÝ TÀI KHOẢN MỚI -->
+            <form id="form-register" style="display:none;" novalidate onsubmit="handleRegisterSubmit(event)">
+              <label class="form-label">Bạn đăng ký với vai trò nào?</label>
+              <div class="role-select-pills">
+                <button type="button" class="role-select-pill active" id="reg-role-cand" onclick="selectRegisterRole('candidate')">
+                  Người tìm việc (Ứng viên)
+                </button>
+                <button type="button" class="role-select-pill" id="reg-role-emp" onclick="selectRegisterRole('employer')">
+                  Doanh nghiệp (Nhà tuyển dụng)
+                </button>
+              </div>
+              <input type="hidden" id="reg-role" value="candidate" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" id="reg-name-label" for="reg-name">Họ và tên ứng viên</label>
+                  <input type="text" id="reg-name" class="form-control" placeholder="Ví dụ: Lê Văn Bình" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-phone">Số điện thoại (10–11 số)</label>
+                  <input type="text" id="reg-phone" class="form-control" placeholder="Ví dụ: 0966123456" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-email">Địa chỉ Email (Gmail)</label>
+                  <input type="email" id="reg-email" class="form-control" placeholder="Ví dụ: binh.le@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-password">Mật khẩu (Chữ Hoa + Ký tự đặc biệt)</label>
+                  <div class="pw-input-wrap">
+                    <input type="password" id="reg-password" class="form-control" value="" placeholder="Ví dụ: ViecLam@2026" oninput="renderPasswordRulesChecklist('reg-password', 'reg-pw-checklist')" />
+                    <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('reg-password', this)" title="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
+                  </div>
+                  <div class="capslock-warning-bar" id="reg-capslock-warn">
+                    <span>⚠️</span>
+                    <span>Phím Caps Lock đang bật.</span>
+                  </div>
+                  <div class="pw-checklist-box" id="reg-pw-checklist"></div>
+                </div>
+              </div>
+
+              <!-- Trường riêng cho Ứng viên -->
+              <div id="reg-candidate-fields">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-desired-title">Công việc mong muốn</label>
+                    <input type="text" id="reg-desired-title" class="form-control" placeholder="Ví dụ: Công nhân vận hành máy" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-cand-location">Khu vực tìm việc</label>
+                    <select id="reg-cand-location" class="form-control">
+                      <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                      <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                      <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                      <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                      <option value="Đà Nẵng">Đà Nẵng</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trường riêng cho Doanh nghiệp -->
+              <div id="reg-employer-fields" style="display:none;">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-company-name">Tên pháp lý doanh nghiệp</label>
+                    <input type="text" id="reg-company-name" class="form-control" placeholder="Ví dụ: Công ty TNHH Sản xuất Minh Phú" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-mst">Mã số thuế (MST)</label>
+                    <input type="text" id="reg-mst" class="form-control" placeholder="Ví dụ: 0109887766" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                    <label class="form-label" for="reg-emp-location" style="margin-bottom:0;">Địa chỉ nhà máy / Khu công nghiệp</label>
+                    <button
+                      type="button"
+                      id="reg-emp-toggle-custom-loc-btn"
+                      onclick="toggleRegEmployerCustomLocation()"
+                      style="background:var(--sky-wash); color:var(--cerulean-deep); border:1px solid var(--line-sky); border-radius:99px; padding:2px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;"
+                    >
+                      + Chưa thấy KCN? Đề xuất mới
+                    </button>
+                  </div>
+                  <select id="reg-emp-location" class="form-control">
+                    <option value="Hà Nội / KCN Bắc Thăng Long">Hà Nội / KCN Bắc Thăng Long</option>
+                    <option value="Bình Dương / KCN VSIP">Bình Dương / KCN VSIP</option>
+                    <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                    <option value="Bắc Ninh / KCN Yên Phong">Bắc Ninh / KCN Yên Phong</option>
+                    <option value="Đà Nẵng">Đà Nẵng</option>
+                  </select>
+                  <input type="hidden" id="reg-emp-use-custom-loc" value="0" />
+                  <div id="reg-emp-custom-loc-box" style="display:none; margin-top:8px; padding:12px; border-radius:10px; background:var(--sky-canvas); border:1px dashed var(--cerulean-primary);">
+                    <div style="font-size:12px; color:var(--cerulean-deep); font-weight:700; margin-bottom:8px;">
+                      ⏳ Đề xuất Tỉnh thành / Khu công nghiệp mới (Lưu hồ sơ ngay &amp; chờ Admin duyệt công khai)
+                    </div>
+                    <div class="form-row-2" style="margin-bottom:0;">
+                      <div class="form-group" style="margin-bottom:0;">
+                        <input
+                          type="text"
+                          id="reg-emp-custom-loc-name"
+                          class="form-control"
+                          placeholder="VD: Hải Phòng / KCN Tràng Duệ"
+                        />
+                      </div>
+                      <div class="form-group" style="margin-bottom:0;">
+                        <select id="reg-emp-custom-loc-region" class="form-control">
+                          <option value="Miền Bắc">Miền Bắc</option>
+                          <option value="Miền Trung">Miền Trung</option>
+                          <option value="Miền Nam">Miền Nam</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-mint btn-lg" style="width:100%; margin-top:6px;">
+                Hoàn tất đăng ký
+              </button>
+            </form>
+          </div>
+
+          <div class="auth-card-trust-footer">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span>🛡️ <strong>Bảo mật 2 lớp:</strong> Băm SHA-256 trên MongoDB &amp; xác thực OTP qua Gmail thật</span>
+              <span style="color:var(--jade-trust); font-weight:700;">Cam kết 3 KHÔNG</span>
+            </div>
+            <div style="color:var(--ink-muted);">
+              Hỗ trợ Người lao động miễn phí 100%: <strong>1900 636 889</strong> (07:30 – 21:00 hằng ngày)
+            </div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: BẢNG TÀI KHOẢN MẪU DEMO (CÓ THỂ ẨN KHI THUYẾT TRÌNH) -->
+        <div>
+          <div class="quick-accounts-card" id="quick-accounts-panel">
+            <div class="quick-accounts-head">
+              <h2 style="font-size:17.5px; font-weight:700; color:var(--ink-navy);">
+                Tài khoản mẫu để kiểm thử nhanh
+              </h2>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11.5px; flex-shrink:0;" onclick="toggleDemoPanelVisibility()">
+                Thu gọn
+              </button>
+            </div>
+            <p style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">
+              Chọn một tài khoản bên dưới để đăng nhập ngay vào trang chức năng của vai trò đó (Mật khẩu chuẩn: <code>ViecLam@2026</code>).
+            </p>
+
+            <div class="demo-role-filter-bar" id="demo-role-filter-bar">
+              <button type="button" class="demo-role-pill active" data-role-filter="all" onclick="setDemoAccountFilter('all')">
+                Tất cả (<span id="demo-cnt-all">0</span>)
+              </button>
+              <button type="button" class="demo-role-pill" data-role-filter="candidate" onclick="setDemoAccountFilter('candidate')">
+                Ứng viên (<span id="demo-cnt-candidate">0</span>)
+              </button>
+              <button type="button" class="demo-role-pill" data-role-filter="employer" onclick="setDemoAccountFilter('employer')">
+                Doanh nghiệp (<span id="demo-cnt-employer">0</span>)
+              </button>
+              <button type="button" class="demo-role-pill" data-role-filter="admin" onclick="setDemoAccountFilter('admin')">
+                Quản trị (<span id="demo-cnt-admin">0</span>)
+              </button>
+            </div>
+
+            <div id="accounts-list-container"></div>
+          </div>
+
+          <!-- BẢNG QUYỀN LỢI THỰC TẾ KHI ẨN BẢNG DEMO ĐỂ THUYẾT TRÌNH -->
+          <div class="presentation-trust-card" id="presentation-trust-panel" style="display:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-verified">Nền tảng Việc Thật • Lương Thật</span>
+              <button type="button" class="forgot-pw-link" style="font-size:12px;" onclick="toggleDemoPanelVisibility()">
+                Mở lại tài khoản mẫu Demo
+              </button>
+            </div>
+            <h2 style="font-size:18.5px; font-weight:800; color:var(--ink-navy); margin-top:10px; line-height:1.3;">
+              Vì sao hơn 50.000 người lao động &amp; nhà máy KCN tin dùng ViecLamViet?
+            </h2>
+            <div class="trust-benefit-list">
+              <div class="trust-benefit-item">
+                <strong>✓ Tạo Hồ sơ CV 1-Chạm &amp; Tính lương Gross – Net chuẩn xác</strong>
+                <p>Không cần biết thiết kế phức tạp. Tự động chấm điểm % phù hợp công việc và quy đổi rõ tiền bảo hiểm, tăng ca KCN thực nhận.</p>
+              </div>
+              <div class="trust-benefit-item">
+                <strong>✓ Chủ động chọn ca phỏng vấn &amp; Chat trực tiếp với Nhân sự</strong>
+                <p>Đặt lịch phỏng vấn ngoài giờ tan ca hoặc phỏng vấn trực tuyến, nhận phản hồi trực tiếp qua số điện thoại và hộp thư từ phòng Nhân sự nhà máy.</p>
+              </div>
+              <div class="trust-benefit-item">
+                <strong>✓ Kiểm tra 100% Mã số thuế &amp; Cơ chế bảo vệ 3 KHÔNG</strong>
+                <p>Không thu phí ứng viên — Không môi giới đa cấp — Không mập mờ mức lương và phụ cấp niêm yết.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL 1: QUÊN MẬT KHẨU & ĐẶT LẠI MẬT KHẨU QUA MÃ OTP GMAIL THẬT (ĐỒNG BỘ MONGODB) -->
+  <div class="modal-backdrop" id="modal-forgot-password">
+    <div class="modal-dialog" style="max-width:500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Khôi phục mật khẩu qua Gmail</h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-forgot-password')">&times;</button>
+      </div>
+      <form id="form-forgot-password" novalidate onsubmit="handleForgotResetSubmit(event)">
+        <div class="modal-body">
+          <p style="font-size:13px; color:var(--ink-body); margin-bottom:14px;">
+            Nhập địa chỉ Email tài khoản của bạn để hệ thống gửi mã OTP 6 chữ số trực tiếp vào hộp thư Gmail và thiết lập mật khẩu mới trên MongoDB.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="forgot-identifier">Địa chỉ Email tài khoản nhận mã OTP</label>
+            <div class="otp-request-row">
+              <input type="email" id="forgot-identifier" class="form-control" placeholder="VD: tenban@gmail.com" />
+              <button type="button" class="btn btn-soft btn-sm" id="btn-send-forgot-otp" style="flex-shrink:0; white-space:nowrap;" onclick="handleSendForgotOtp()">
+                Gửi mã OTP
+              </button>
+            </div>
+          </div>
+
+          <div class="otp-sim-banner" id="forgot-otp-sim-banner"></div>
+
+          <div id="forgot-step2-fields" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="forgot-otp-code">Mã xác thực OTP trong hộp thư Gmail (6 chữ số)</label>
+              <input type="text" id="forgot-otp-code" class="form-control" inputmode="numeric" maxlength="6" placeholder="Nhập 6 chữ số OTP nhận được..." style="letter-spacing:0.16em; font-weight:700;" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="forgot-new-password">Mật khẩu mới (Chữ Hoa + Ký tự đặc biệt)</label>
+              <div class="pw-input-wrap">
+                <input
+                  type="password"
+                  id="forgot-new-password"
+                  class="form-control"
+                  placeholder="Ví dụ: MatKhauMoi@2026"
+                  oninput="renderPasswordRulesChecklist('forgot-new-password', 'forgot-pw-checklist')"
+                />
+                <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('forgot-new-password', this)">👁 Hiện</button>
+              </div>
+              <div class="capslock-warning-bar" id="forgot-capslock-warn">
+                <span>⚠️</span>
+                <span>Phím Caps Lock đang bật.</span>
+              </div>
+              <div class="pw-checklist-box" id="forgot-pw-checklist"></div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="forgot-confirm-password">Nhập lại mật khẩu mới</label>
+              <div class="pw-input-wrap">
+                <input type="password" id="forgot-confirm-password" class="form-control" placeholder="Nhập khớp lại mật khẩu mới..." />
+                <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('forgot-confirm-password', this)">👁 Hiện</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-forgot-password')">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-forgot-reset" disabled>
+            Cập nhật mật khẩu mới
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/store.js"></script>
+  <script>
+    const LOGIN_SECURITY_KEY = 'vlv_login_security_v1';
+    const DEMO_PANEL_HIDDEN_KEY = 'vlv_demo_panel_hidden_v1';
+    const MAX_LOGIN_ATTEMPTS = 5;
+    const LOCKOUT_SECONDS = 30;
+
+    let activeDemoRoleFilter = 'all';
+    let activeLoginMethod = 'password';
+    let lockoutIntervalId = null;
+
+    let authServerConfig = {
+      smtpConfigured: false,
+      googleOAuthConfigured: false,
+      googleClientId: ''
+    };
+
+    let otpLoginCountdown = { resendUntil: 0, timerId: null };
+    let forgotOtpCountdown = { resendUntil: 0, timerId: null };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'register') {
+        switchAuthTab('register');
+      }
+      if (params.get('prefill')) {
+        const loginIdInput = document.getElementById('login-id');
+        if (loginIdInput) loginIdInput.value = params.get('prefill');
+      }
+
+      populateDynamicCatalogsInDOM();
+      renderAccountsList();
+      renderRememberedAccountsBox();
+      renderPasswordRulesChecklist('reg-password', 'reg-pw-checklist');
+      renderPasswordRulesChecklist('forgot-new-password', 'forgot-pw-checklist');
+
+      bindCapsLockDetector('login-password', 'login-capslock-warn');
+      bindCapsLockDetector('reg-password', 'reg-capslock-warn');
+      bindCapsLockDetector('forgot-new-password', 'forgot-capslock-warn');
+
+      syncDemoPanelStateFromStorage();
+      refreshLoginLockoutUI();
+      loadServerAuthConfig();
+
+      if (params.get('google_ready') === '1') {
+        setTimeout(() => {
+          showToast(
+            'Đã chuyển sang cổng chuẩn http://localhost:3000 — mời bạn bấm lại "Đăng nhập bằng tài khoản Google (Gmail)"!',
+            'success'
+          );
+          document.getElementById('btn-social-google')?.focus();
+        }, 250);
+      }
+
+      if (typeof registerMongoHydrationCallback === 'function') {
+        registerMongoHydrationCallback(() => {
+          populateDynamicCatalogsInDOM();
+          renderAccountsList();
+          renderRememberedAccountsBox();
+        });
+      }
+    });
+
+    /* ========================================================================
+       0. NẠP & LƯU CẤU HÌNH KẾT NỐI GMAIL SMTP & GOOGLE OAUTH 2.0 THẬT
+       ======================================================================== */
+    function getAuthApiUrl(subPath) {
+      if (
+        (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+        (window.location.port === '3000' || window.location.port === '3099')
+      ) {
+        return `${window.location.origin}/api/auth/${subPath}`;
+      }
+      const base =
+        typeof MONGO_API_BASE === 'string' && MONGO_API_BASE
+          ? MONGO_API_BASE
+          : 'http://localhost:3000/api';
+      return `${base}/auth/${subPath}`;
+    }
+
+    async function loadServerAuthConfig() {
+      try {
+        const res = await fetch(getAuthApiUrl('config'), { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok) {
+          authServerConfig = {
+            smtpConfigured: Boolean(data.smtpConfigured),
+            googleOAuthConfigured: Boolean(data.googleOAuthConfigured),
+            googleClientId: data.googleClientId || ''
+          };
+        }
+      } catch (e) {}
+    }
+
+    /* ========================================================================
+       1. CHUYỂN TAB ĐĂNG NHẬP / ĐĂNG KÝ & PHƯƠNG THỨC MẬT KHẨU / OTP GMAIL
+       ======================================================================== */
+    function switchAuthTab(tab) {
+      clearFormValidationErrors('form-login');
+      clearFormValidationErrors('form-otp-login');
+      clearFormValidationErrors('form-register');
+      document.getElementById('login-tab-wrapper').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('tab-login-btn').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register-btn').classList.toggle('active', tab === 'register');
+    }
+
+    function switchLoginMethod(method) {
+      activeLoginMethod = method === 'otp' ? 'otp' : 'password';
+      clearFormValidationErrors('form-login');
+      clearFormValidationErrors('form-otp-login');
+      document.getElementById('form-login').style.display = activeLoginMethod === 'password' ? 'block' : 'none';
+      document.getElementById('form-otp-login').style.display = activeLoginMethod === 'otp' ? 'block' : 'none';
+      document.getElementById('btn-method-pw').classList.toggle('active', activeLoginMethod === 'password');
+      document.getElementById('btn-method-otp').classList.toggle('active', activeLoginMethod === 'otp');
+    }
+
+    function selectRegisterRole(role) {
+      clearFormValidationErrors('form-register');
+      document.getElementById('reg-role').value = role;
+      document.getElementById('reg-role-cand').classList.toggle('active', role === 'candidate');
+      document.getElementById('reg-role-emp').classList.toggle('active', role === 'employer');
+
+      document.getElementById('reg-candidate-fields').style.display = role === 'candidate' ? 'block' : 'none';
+      document.getElementById('reg-employer-fields').style.display = role === 'employer' ? 'block' : 'none';
+      document.getElementById('reg-name-label').textContent =
+        role === 'candidate' ? 'Họ và tên ứng viên' : 'Họ tên người phụ trách Nhân sự (HR)';
+    }
+
+    /* ========================================================================
+       2. CẢNH BÁO PHÍM VIẾT HOA (CAPS LOCK) & CHỐNG DÒ MẬT KHẨU (5 LẦN SAI -> KHÓA 30S)
+       ======================================================================== */
+    function bindCapsLockDetector(inputId, warnBoxId) {
+      const inputEl = document.getElementById(inputId);
+      const warnEl = document.getElementById(warnBoxId);
+      if (!inputEl || !warnEl) return;
+
+      const checkCaps = e => {
+        if (typeof e.getModifierState === 'function') {
+          warnEl.classList.toggle('visible', e.getModifierState('CapsLock'));
+        }
+      };
+      inputEl.addEventListener('keydown', checkCaps);
+      inputEl.addEventListener('keyup', checkCaps);
+      inputEl.addEventListener('click', checkCaps);
+      inputEl.addEventListener('blur', () => warnEl.classList.remove('visible'));
+    }
+
+    function getLoginSecurityState() {
+      try {
+        const raw = sessionStorage.getItem(LOGIN_SECURITY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            failedCount: Number(parsed.failedCount) || 0,
+            lockUntil: Number(parsed.lockUntil) || 0
+          };
+        }
+      } catch (e) {}
+      return { failedCount: 0, lockUntil: 0 };
+    }
+
+    function saveLoginSecurityState(state) {
+      try {
+        sessionStorage.setItem(LOGIN_SECURITY_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetLoginSecurityState() {
+      saveLoginSecurityState({ failedCount: 0, lockUntil: 0 });
+      if (lockoutIntervalId) {
+        clearInterval(lockoutIntervalId);
+        lockoutIntervalId = null;
+      }
+      refreshLoginLockoutUI();
+    }
+
+    function recordFailedPasswordAttempt() {
+      const st = getLoginSecurityState();
+      const nextCount = st.failedCount + 1;
+      if (nextCount >= MAX_LOGIN_ATTEMPTS) {
+        saveLoginSecurityState({
+          failedCount: 0,
+          lockUntil: Date.now() + LOCKOUT_SECONDS * 1000
+        });
+      } else {
+        saveLoginSecurityState({
+          failedCount: nextCount,
+          lockUntil: 0
+        });
+      }
+      refreshLoginLockoutUI();
+    }
+
+    function refreshLoginLockoutUI() {
+      const bannerEl = document.getElementById('login-lockout-banner');
+      const hintEl = document.getElementById('login-attempts-hint');
+      const submitBtn = document.getElementById('btn-login-submit');
+      if (!bannerEl || !hintEl || !submitBtn) return;
+
+      const st = getLoginSecurityState();
+      const now = Date.now();
+
+      if (st.lockUntil > now) {
+        const remainSec = Math.max(1, Math.ceil((st.lockUntil - now) / 1000));
+        bannerEl.innerHTML = `⏱ <strong>Bảo vệ chống dò mật khẩu:</strong> Bạn đã nhập sai quá ${MAX_LOGIN_ATTEMPTS} lần liên tiếp. Vui lòng thử lại sau <strong>${remainSec} giây</strong> (hoặc chuyển sang <em>Mã OTP Gmail</em> / <em>Quên mật khẩu</em>).`;
+        bannerEl.classList.add('visible');
+        hintEl.classList.remove('visible');
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.6';
+
+        if (!lockoutIntervalId) {
+          lockoutIntervalId = setInterval(() => {
+            const cur = getLoginSecurityState();
+            if (cur.lockUntil <= Date.now()) {
+              clearInterval(lockoutIntervalId);
+              lockoutIntervalId = null;
+              saveLoginSecurityState({ failedCount: 0, lockUntil: 0 });
+            }
+            refreshLoginLockoutUI();
+          }, 1000);
+        }
+      } else {
+        bannerEl.classList.remove('visible');
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+
+        if (st.failedCount > 0) {
+          const left = MAX_LOGIN_ATTEMPTS - st.failedCount;
+          hintEl.textContent = `⚠️ Đăng nhập chưa thành công (${st.failedCount}/${MAX_LOGIN_ATTEMPTS} lần). Còn ${left} lần thử trước khi tạm khóa bảo vệ ${LOCKOUT_SECONDS} giây.`;
+          hintEl.classList.add('visible');
+        } else {
+          hintEl.classList.remove('visible');
+        }
+      }
+    }
+
+    /* ========================================================================
+       3. ĐĂNG NHẬP BẰNG MẬT KHẨU & LỊCH SỬ TÀI KHOẢN ĐÃ GHI NHỚ TRÊN THIẾT BỊ
+       ======================================================================== */
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      clearFormValidationErrors('form-login');
+
+      const secState = getLoginSecurityState();
+      if (secState.lockUntil > Date.now()) {
+        refreshLoginLockoutUI();
+        showToast('Tài khoản đang tạm khóa đăng nhập ngắn hạn để chống dò mật khẩu.', 'warning');
+        return;
+      }
+
+      const id = document.getElementById('login-id').value;
+      const pw = document.getElementById('login-password').value;
+      const remember = Boolean(document.getElementById('login-remember-chk')?.checked);
+
+      const res = loginWithCredentials(id, pw, true, remember);
+      if (!res.ok) {
+        if (res.fieldErrors?.identifier) {
+          setFieldValidationError('login-id', res.fieldErrors.identifier);
+        }
+        if (res.fieldErrors?.password) {
+          setFieldValidationError('login-password', res.fieldErrors.password);
+          if (!res.fieldErrors?.identifier && String(id || '').trim().length > 0 && String(pw || '').length > 0) {
+            recordFailedPasswordAttempt();
+          }
+        }
+        showFormValidationBanner('form-login', res.errors || [res.message]);
+        return;
+      }
+
+      resetLoginSecurityState();
+      showToast(`Đã đăng nhập thành công: ${res.user.name}.`, 'success');
+      setTimeout(() => {
+        window.location.href = res.redirectUrl;
+      }, 350);
+    }
+
+    function renderRememberedAccountsBox() {
+      const boxEl = document.getElementById('remembered-accounts-box');
+      const listEl = document.getElementById('remembered-chips-list');
+      if (!boxEl || !listEl || typeof getDeviceRememberedUsers !== 'function') return;
+
+      const remembered = getDeviceRememberedUsers();
+      if (remembered.length === 0) {
+        boxEl.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      boxEl.style.display = 'block';
+      listEl.innerHTML = remembered
+        .map(u => {
+          const initials = String(u.name || 'U')
+            .replace(/\(.*?\)/g, '')
+            .replace(/[^A-Za-zÀ-ỹ0-9\s]/g, '')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(-2)
+            .map(w => w[0] || '')
+            .join('')
+            .toUpperCase() || 'VL';
+          const roleText =
+            u.role === 'admin' ? 'Quản trị viên' : u.role === 'employer' ? 'Nhà tuyển dụng' : 'Ứng viên';
+          const needsPassword = u.role === 'admin' || !u._rememberedSigValid;
+          const chipBadge = needsPassword
+            ? `<span class="badge badge-pending" style="flex-shrink:0;">🔒 Cần mật khẩu</span>`
+            : `<span class="badge badge-sky" style="flex-shrink:0;">Vào ngay</span>`;
+          return `
+            <div class="remembered-account-chip">
+              <button type="button" class="remembered-chip-main" onclick="loginFromRememberedAccount('${escapeHtml(u.id)}')" title="Đăng nhập lại tài khoản ${escapeHtml(u.name)}">
+                <span class="remembered-avatar">${escapeHtml(initials)}</span>
+                <span class="remembered-meta">
+                  <div class="remembered-name">${escapeHtml(u.name)}</div>
+                  <div class="remembered-sub">${roleText} &bull; ${escapeHtml(u.email || u.phone)}</div>
+                </span>
+                ${chipBadge}
+              </button>
+              <button type="button" class="remembered-remove-btn" onclick="handleRemoveRememberedAccount('${escapeHtml(u.id)}', event)" title="Quên tài khoản này trên thiết bị">&times;</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function loginFromRememberedAccount(userId) {
+      const res = completeTrustedSessionLogin(userId, true, true, { fromRememberedDevice: true });
+      if (!res.ok) {
+        if (res.requirePassword && res.user) {
+          switchAuthTab('login');
+          switchLoginMethod('password');
+          const idEl = document.getElementById('login-id');
+          const pwEl = document.getElementById('login-password');
+          if (idEl) idEl.value = res.user.email || res.user.phone || '';
+          if (pwEl) {
+            pwEl.value = '';
+            pwEl.focus();
+          }
+        }
+        showToast(res.message, 'warning');
+        renderRememberedAccountsBox();
+        return;
+      }
+      resetLoginSecurityState();
+      showToast(`Chào mừng trở lại, ${res.user.name}!`, 'success');
+      setTimeout(() => {
+        window.location.href = res.redirectUrl;
+      }, 300);
+    }
+
+    function handleRemoveRememberedAccount(userId, event) {
+      if (event) event.stopPropagation();
+      removeDeviceRememberedUser(userId);
+      renderRememberedAccountsBox();
+      showToast('Đã gỡ tài khoản khỏi danh sách ghi nhớ trên thiết bị này.', 'success');
+    }
+
+    /* ========================================================================
+       4. ĐĂNG NHẬP KHÔNG MẬT KHẨU BẰNG MÃ OTP GỬI THẬT QUA GMAIL (SMTP)
+       ======================================================================== */
+    function startOtpButtonCountdown(btnId, sessionObj, baseLabel) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (sessionObj.timerId) clearInterval(sessionObj.timerId);
+
+      const tick = () => {
+        const left = Math.ceil((sessionObj.resendUntil - Date.now()) / 1000);
+        if (left > 0) {
+          btn.disabled = true;
+          btn.textContent = `${baseLabel} (${left}s)`;
+        } else {
+          clearInterval(sessionObj.timerId);
+          sessionObj.timerId = null;
+          btn.disabled = false;
+          btn.textContent = baseLabel;
+        }
+      };
+      tick();
+      sessionObj.timerId = setInterval(tick, 1000);
+    }
+
+    function renderSmtpMissingNotice(bannerEl) {
+      if (!bannerEl) return;
+      bannerEl.style.background = '#fffbeb';
+      bannerEl.style.borderColor = '#fde68a';
+      bannerEl.style.color = '#92400e';
+      bannerEl.innerHTML = `
+        <div>
+          ⚠️ <strong>Dịch vụ gửi mã OTP qua Email chưa được kích hoạt trên máy chủ.</strong> Vui lòng sử dụng phương thức đăng nhập bằng Mật khẩu.
+        </div>
+      `;
+      bannerEl.classList.add('visible');
+    }
+
+    function renderRealOtpSentNotice(bannerEl, maskedEmail) {
+      if (!bannerEl) return;
+      bannerEl.style.background = '#ecfdf5';
+      bannerEl.style.borderColor = '#a7f3d0';
+      bannerEl.style.color = '#065f46';
+      bannerEl.innerHTML = `
+        <div>
+          📩 <strong>Đã gửi email chứa mã OTP 6 chữ số</strong> tới hộp thư <strong>${escapeHtml(maskedEmail)}</strong> (hiệu lực 05 phút). Vui lòng mở ứng dụng Gmail của bạn để lấy mã xác thực.
+        </div>
+      `;
+      bannerEl.classList.add('visible');
+    }
+
+    async function handleSendLoginOtp() {
+      clearFormValidationErrors('form-otp-login');
+      const emailInput = document.getElementById('otp-login-email');
+      const rawEmail = (emailInput?.value || '').trim();
+      const bannerEl = document.getElementById('login-otp-sim-banner');
+
+      if (otpLoginCountdown.resendUntil > Date.now()) {
+        const waitSec = Math.ceil((otpLoginCountdown.resendUntil - Date.now()) / 1000);
+        showToast(`Vui lòng đợi ${waitSec} giây trước khi yêu cầu gửi lại mã OTP.`, 'warning');
+        return;
+      }
+
+      const sendBtn = document.getElementById('btn-send-login-otp');
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Đang gửi...';
+      }
+
+      try {
+        const res = await fetch(getAuthApiUrl('send-gmail-otp'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: rawEmail, purpose: 'login' })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Nhận mã OTP';
+          }
+          if (data?.code === 'SMTP_NOT_CONFIGURED') {
+            renderSmtpMissingNotice(bannerEl);
+            showToast(data.error, 'warning');
+            return;
+          }
+          setFieldValidationError('otp-login-email', data?.error || 'Không thể gửi mã OTP.');
+          showToast(data?.error || 'Không thể gửi mã OTP.', 'warning');
+          return;
+        }
+
+        otpLoginCountdown.resendUntil = Date.now() + (Number(data.resendCooldownSeconds) || 30) * 1000;
+        renderRealOtpSentNotice(bannerEl, data.maskedEmail || rawEmail);
+        startOtpButtonCountdown('btn-send-login-otp', otpLoginCountdown, 'Gửi lại OTP');
+        document.getElementById('otp-login-code')?.focus();
+        showToast(`Đã gửi mã OTP 6 số thật vào hộp thư ${data.maskedEmail || rawEmail}!`, 'success');
+      } catch (err) {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Nhận mã OTP';
+        }
+        showToast('Không thể kết nối máy chủ xác thực Gmail OTP.', 'warning');
+      }
+    }
+
+    async function handleOtpLoginSubmit(e) {
+      e.preventDefault();
+      clearFormValidationErrors('form-otp-login');
+      const rawEmail = (document.getElementById('otp-login-email')?.value || '').trim();
+      const enteredCode = (document.getElementById('otp-login-code')?.value || '').trim();
+
+      try {
+        const res = await fetch(getAuthApiUrl('verify-gmail-otp-login'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: rawEmail, otpCode: enteredCode })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          const errMsg = data?.error || 'Xác thực mã OTP không thành công.';
+          if (data?.code === 'OTP_CANCELLED') {
+            document.getElementById('login-otp-sim-banner')?.classList.remove('visible');
+            const codeEl = document.getElementById('otp-login-code');
+            if (codeEl) codeEl.value = '';
+            otpLoginCountdown.resendUntil = 0;
+            startOtpButtonCountdown('btn-send-login-otp', otpLoginCountdown, 'Nhận mã OTP');
+          }
+          if (data?.field === 'email') {
+            setFieldValidationError('otp-login-email', errMsg);
+          } else {
+            setFieldValidationError('otp-login-code', errMsg);
+          }
+          showToast(errMsg, 'warning');
+          return;
+        }
+
+        const remember = Boolean(document.getElementById('login-remember-chk')?.checked);
+        const loginRes = completeBackendVerifiedLogin(data.user, true, remember);
+        if (!loginRes.ok) {
+          showToast(loginRes.message, 'warning');
+          return;
+        }
+
+        resetLoginSecurityState();
+        showToast(`Xác thực Gmail OTP thành công! Xin chào ${loginRes.user.name}.`, 'success');
+        setTimeout(() => {
+          window.location.href = loginRes.redirectUrl;
+        }, 350);
+      } catch (err) {
+        showToast('Lỗi kết nối máy chủ khi kiểm tra mã OTP.', 'warning');
+      }
+    }
+
+    /* ========================================================================
+       5. QUÊN MẬT KHẨU & ĐẶT LẠI MẬT KHẨU MỚI QUA MÃ OTP GMAIL THẬT (MONGODB)
+       ======================================================================== */
+    function openForgotPasswordModal() {
+      clearFormValidationErrors('form-forgot-password');
+      const rawLoginId = (document.getElementById('login-id')?.value || '').trim();
+      let prefillEmail = rawLoginId;
+      if (rawLoginId && !rawLoginId.includes('@')) {
+        const lookup = findAccountForAuthLookup(rawLoginId, false);
+        if (lookup.ok && lookup.user?.email) {
+          prefillEmail = lookup.user.email;
+        }
+      }
+
+      document.getElementById('forgot-identifier').value = prefillEmail;
+      document.getElementById('forgot-otp-code').value = '';
+      document.getElementById('forgot-new-password').value = '';
+      document.getElementById('forgot-confirm-password').value = '';
+      document.getElementById('forgot-step2-fields').style.display = 'none';
+      document.getElementById('forgot-otp-sim-banner').classList.remove('visible');
+      document.getElementById('btn-submit-forgot-reset').disabled = true;
+      renderPasswordRulesChecklist('forgot-new-password', 'forgot-pw-checklist');
+      openModal('modal-forgot-password');
+    }
+
+    async function handleSendForgotOtp() {
+      clearFormValidationErrors('form-forgot-password');
+      const rawEmail = (document.getElementById('forgot-identifier')?.value || '').trim();
+      const bannerEl = document.getElementById('forgot-otp-sim-banner');
+
+      if (forgotOtpCountdown.resendUntil > Date.now()) {
+        const waitSec = Math.ceil((forgotOtpCountdown.resendUntil - Date.now()) / 1000);
+        showToast(`Vui lòng đợi ${waitSec} giây trước khi gửi lại mã OTP.`, 'warning');
+        return;
+      }
+
+      const sendBtn = document.getElementById('btn-send-forgot-otp');
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Đang gửi...';
+      }
+
+      try {
+        const res = await fetch(getAuthApiUrl('send-gmail-otp'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: rawEmail, purpose: 'forgot' })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Gửi mã OTP';
+          }
+          if (data?.code === 'SMTP_NOT_CONFIGURED') {
+            renderSmtpMissingNotice(bannerEl, 'modal-forgot-password');
+            showToast(data.error, 'warning');
+            return;
+          }
+          setFieldValidationError('forgot-identifier', data?.error || 'Không thể gửi mã OTP khôi phục.');
+          showToast(data?.error || 'Không thể gửi mã OTP khôi phục.', 'warning');
+          return;
+        }
+
+        forgotOtpCountdown.resendUntil = Date.now() + (Number(data.resendCooldownSeconds) || 30) * 1000;
+        renderRealOtpSentNotice(bannerEl, data.maskedEmail || rawEmail);
+        document.getElementById('forgot-step2-fields').style.display = 'block';
+        document.getElementById('btn-submit-forgot-reset').disabled = false;
+        startOtpButtonCountdown('btn-send-forgot-otp', forgotOtpCountdown, 'Gửi lại OTP');
+        document.getElementById('forgot-otp-code')?.focus();
+        showToast(`Đã gửi mã OTP khôi phục mật khẩu tới Gmail ${data.maskedEmail || rawEmail}!`, 'success');
+      } catch (err) {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Gửi mã OTP';
+        }
+        showToast('Không thể kết nối máy chủ gửi OTP khôi phục.', 'warning');
+      }
+    }
+
+    async function handleForgotResetSubmit(e) {
+      e.preventDefault();
+      clearFormValidationErrors('form-forgot-password');
+
+      const rawEmail = (document.getElementById('forgot-identifier')?.value || '').trim();
+      const enteredCode = (document.getElementById('forgot-otp-code')?.value || '').trim();
+      const newPassword = document.getElementById('forgot-new-password').value;
+      const confirmPassword = document.getElementById('forgot-confirm-password').value;
+      renderPasswordRulesChecklist('forgot-new-password', 'forgot-pw-checklist');
+
+      try {
+        const res = await fetch(getAuthApiUrl('reset-password-gmail-otp'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: rawEmail,
+            otpCode: enteredCode,
+            newPassword,
+            confirmPassword
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          const errMsg = data?.error || 'Không thể đặt lại mật khẩu.';
+          if (data?.code === 'OTP_CANCELLED') {
+            document.getElementById('forgot-otp-sim-banner')?.classList.remove('visible');
+            document.getElementById('forgot-step2-fields').style.display = 'none';
+            document.getElementById('btn-submit-forgot-reset').disabled = true;
+            forgotOtpCountdown.resendUntil = 0;
+            startOtpButtonCountdown('btn-send-forgot-otp', forgotOtpCountdown, 'Gửi mã OTP');
+            setFieldValidationError('forgot-identifier', errMsg);
+            showToast(errMsg, 'warning');
+            return;
+          }
+          if (data?.field === 'email') setFieldValidationError('forgot-identifier', errMsg);
+          else if (data?.field === 'otpCode') setFieldValidationError('forgot-otp-code', errMsg);
+          else if (data?.field === 'confirmPassword') setFieldValidationError('forgot-confirm-password', errMsg);
+          else setFieldValidationError('forgot-new-password', errMsg);
+          showToast(errMsg, 'warning');
+          return;
+        }
+
+        upsertBackendUserIntoState(data.user);
+        removeDeviceRememberedUser(data.user.id);
+        saveAppState({ skipMongoSync: true });
+        resetLoginSecurityState();
+        renderRememberedAccountsBox();
+        closeModal('modal-forgot-password');
+        switchLoginMethod('password');
+        document.getElementById('login-id').value = data.user.email || data.user.phone || '';
+        document.getElementById('login-password').value = newPassword;
+        showToast(
+          `Đã cập nhật mật khẩu mới lên MongoDB cho "${data.user.name}"! Bạn có thể bấm Đăng nhập ngay.`,
+          'success'
+        );
+      } catch (err) {
+        showToast('Lỗi kết nối máy chủ khi đặt lại mật khẩu.', 'warning');
+      }
+    }
+
+    /* ========================================================================
+       6. CỬA SỔ ĐĂNG NHẬP GOOGLE OAUTH 2.0 THẬT (GOOGLE IDENTITY SERVICES)
+       ======================================================================== */
+    async function handleRealGoogleOAuthClick() {
+      if (!authServerConfig.googleOAuthConfigured || !authServerConfig.googleClientId) {
+        await loadServerAuthConfig();
+      }
+      if (!authServerConfig.googleOAuthConfigured || !authServerConfig.googleClientId) {
+        showToast(
+          'Chức năng đăng nhập nhanh bằng Google hiện chưa được kích hoạt trên máy chủ.',
+          'warning'
+        );
+        return;
+      }
+
+      // Google OAuth bắt buộc chạy đúng trên Authorized JavaScript Origin (http://localhost:3000)
+      if (window.location.origin !== 'http://localhost:3000' && window.location.port !== '3099') {
+        showToast(
+          'Đang chuyển sang cổng chuẩn http://localhost:3000 (theo yêu cầu bảo mật của Google OAuth)...',
+          'info'
+        );
+        setTimeout(() => {
+          window.location.href = 'http://localhost:3000/dang-nhap/index.html?google_ready=1';
+        }, 300);
+        return;
+      }
+
+      if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        showToast(
+          'Không tải được thư viện Google Identity Services (kiểm tra kết nối Internet của trình duyệt).',
+          'warning'
+        );
+        return;
+      }
+
+      const tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: authServerConfig.googleClientId,
+        scope: 'openid email profile',
+        prompt: 'select_account',
+        callback: async tokenResponse => {
+          if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) {
+            if (tokenResponse?.error === 'access_denied') {
+              showToast(
+                'Google từ chối truy cập (access_denied): Nếu ứng dụng OAuth đang ở chế độ Thử nghiệm, hãy thêm Gmail của bạn vào mục "Người dùng thử nghiệm" (Test users) trên Google Cloud.',
+                'warning'
+              );
+            } else if (tokenResponse?.error && tokenResponse.error !== 'popup_closed_by_user') {
+              showToast(`Đăng nhập Google bị gián đoạn: ${tokenResponse.error}`, 'warning');
+            }
+            return;
+          }
+          await verifyGoogleAccessTokenWithServer(tokenResponse.access_token);
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: 'select_account' });
+    }
+
+    async function verifyGoogleAccessTokenWithServer(accessToken) {
+      try {
+        const res = await fetch(getAuthApiUrl('google-oauth'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accessToken })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data?.error || 'Xác thực tài khoản Google không thành công.', 'warning');
+          return;
+        }
+
+        const remember = Boolean(document.getElementById('login-remember-chk')?.checked);
+        const loginRes = completeBackendVerifiedLogin(data.user, true, remember);
+        if (!loginRes.ok) {
+          showToast(loginRes.message, 'warning');
+          return;
+        }
+
+        resetLoginSecurityState();
+        renderAccountsList();
+        showToast(
+          data.isNewUser
+            ? `Chào mừng ${loginRes.user.name}! Đã tạo tài khoản từ Gmail thật trên MongoDB.`
+            : `Đã xác thực Google thành công: ${loginRes.user.name}.`,
+          'success'
+        );
+        setTimeout(() => {
+          window.location.href = loginRes.redirectUrl;
+        }, 350);
+      } catch (err) {
+        showToast('Lỗi kết nối máy chủ khi xác minh phiên Google OAuth.', 'warning');
+      }
+    }
+
+    /* ========================================================================
+       7. ĐĂNG KÝ TÀI KHOẢN & CHẾ ĐỘ ẨN/HIỆN BẢNG TÀI KHOẢN MẪU DEMO
+       ======================================================================== */
+    function toggleRegEmployerCustomLocation() {
+      const hiddenFlag = document.getElementById('reg-emp-use-custom-loc');
+      const customBox = document.getElementById('reg-emp-custom-loc-box');
+      const selectEl = document.getElementById('reg-emp-location');
+      const toggleBtn = document.getElementById('reg-emp-toggle-custom-loc-btn');
+      if (!hiddenFlag || !customBox || !selectEl || !toggleBtn) return;
+
+      const nextActive = hiddenFlag.value !== '1';
+      hiddenFlag.value = nextActive ? '1' : '0';
+      customBox.style.display = nextActive ? 'block' : 'none';
+      selectEl.style.display = nextActive ? 'none' : 'block';
+      toggleBtn.textContent = nextActive ? '← Chọn KCN có sẵn' : '+ Chưa thấy KCN? Đề xuất mới';
+      if (nextActive) {
+        document.getElementById('reg-emp-custom-loc-name')?.focus();
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      clearFormValidationErrors('form-register');
+      const role = document.getElementById('reg-role').value;
+      const name = document.getElementById('reg-name').value;
+      const phone = document.getElementById('reg-phone').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const useCustomLocation =
+        role === 'employer' && document.getElementById('reg-emp-use-custom-loc')?.value === '1';
+      const customLocationName = document.getElementById('reg-emp-custom-loc-name')?.value || '';
+      const customLocationRegion = document.getElementById('reg-emp-custom-loc-region')?.value || 'Miền Bắc';
+
+      renderPasswordRulesChecklist('reg-password', 'reg-pw-checklist');
+
+      const res = registerNewAccount(
+        {
+          role,
+          name,
+          phone,
+          email,
+          password,
+          desiredTitle: document.getElementById('reg-desired-title').value,
+          location:
+            role === 'candidate'
+              ? document.getElementById('reg-cand-location').value
+              : document.getElementById('reg-emp-location').value,
+          companyName: document.getElementById('reg-company-name').value,
+          mst: document.getElementById('reg-mst').value,
+          useCustomLocation,
+          customLocationName,
+          customLocationRegion
+        },
+        true
+      );
+
+      if (!res.ok) {
+        const fe = res.fieldErrors || {};
+        if (fe.name) setFieldValidationError('reg-name', fe.name);
+        if (fe.phone) setFieldValidationError('reg-phone', fe.phone);
+        if (fe.email) setFieldValidationError('reg-email', fe.email);
+        if (fe.password) setFieldValidationError('reg-password', fe.password);
+        if (fe.desiredTitle) setFieldValidationError('reg-desired-title', fe.desiredTitle);
+        if (fe.companyName) setFieldValidationError('reg-company-name', fe.companyName);
+        if (fe.mst) setFieldValidationError('reg-mst', fe.mst);
+        if (fe.customLocationName) setFieldValidationError('reg-emp-custom-loc-name', fe.customLocationName);
+        showFormValidationBanner('form-register', res.errors || [res.message]);
+        return;
+      }
+
+      saveDeviceRememberedUser(res.user.id);
+      showToast('Đã tạo tài khoản thành công.', 'success');
+      setTimeout(() => {
+        window.location.href = res.redirectUrl;
+      }, 400);
+    }
+
+    function syncDemoPanelStateFromStorage() {
+      let hidden = false;
+      try {
+        hidden = sessionStorage.getItem(DEMO_PANEL_HIDDEN_KEY) === '1';
+      } catch (e) {}
+      applyDemoPanelVisibility(hidden);
+    }
+
+    function toggleDemoPanelVisibility() {
+      const demoPanel = document.getElementById('quick-accounts-panel');
+      const currentlyHidden = demoPanel && demoPanel.style.display === 'none';
+      const nextHidden = !currentlyHidden;
+      try {
+        sessionStorage.setItem(DEMO_PANEL_HIDDEN_KEY, nextHidden ? '1' : '0');
+      } catch (e) {}
+      applyDemoPanelVisibility(nextHidden);
+    }
+
+    function applyDemoPanelVisibility(hidden) {
+      const demoPanel = document.getElementById('quick-accounts-panel');
+      const trustPanel = document.getElementById('presentation-trust-panel');
+      const toggleBtn = document.getElementById('btn-toggle-demo-panel');
+      if (demoPanel) demoPanel.style.display = hidden ? 'none' : 'block';
+      if (trustPanel) trustPanel.style.display = hidden ? 'block' : 'none';
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('is-hidden-demo', hidden);
+        toggleBtn.textContent = hidden ? '🧪 Bật bảng tài khoản mẫu' : '🧪 Ẩn tài khoản mẫu Demo';
+      }
+    }
+
+    function oneClickLogin(email, password = 'ViecLam@2026') {
+      document.getElementById('login-id').value = email;
+      document.getElementById('login-password').value = password;
+      const remember = Boolean(document.getElementById('login-remember-chk')?.checked);
+      const userObj = (appState.users || []).find(
+        u => String(u.email || '').toLowerCase() === String(email || '').toLowerCase()
+      );
+      if (userObj && userObj.status === 'LOCKED') {
+        showToast(
+          'Tài khoản này đã bị Quản trị viên khóa do vi phạm quy chuẩn 3 KHÔNG. Vui lòng liên hệ Ban Quản Trị ViecLamViet.',
+          'warning'
+        );
+        return;
+      }
+      if (userObj && typeof completeTrustedSessionLogin === 'function') {
+        const fastRes = completeTrustedSessionLogin(userObj.id, true, remember, { allowAdminQuickDemo: true });
+        if (fastRes.ok) {
+          resetLoginSecurityState();
+          window.location.href = fastRes.redirectUrl;
+          return;
+        }
+      }
+      const res = loginWithCredentials(email, password, true, remember);
+      if (res.ok) {
+        resetLoginSecurityState();
+        window.location.href = res.redirectUrl;
+      } else {
+        showToast(res.message, 'warning');
+      }
+    }
+
+    function setDemoAccountFilter(roleKey) {
+      activeDemoRoleFilter = roleKey || 'all';
+      document.querySelectorAll('#demo-role-filter-bar .demo-role-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-role-filter') === activeDemoRoleFilter);
+      });
+      renderAccountsList();
+    }
+
+    function renderAccountsList() {
+      const container = document.getElementById('accounts-list-container');
+      const allUsers = appState.users || [];
+
+      const cntAll = document.getElementById('demo-cnt-all');
+      const cntCand = document.getElementById('demo-cnt-candidate');
+      const cntEmp = document.getElementById('demo-cnt-employer');
+      const cntAdm = document.getElementById('demo-cnt-admin');
+      if (cntAll) cntAll.textContent = allUsers.length;
+      if (cntCand) cntCand.textContent = allUsers.filter(u => u.role === 'candidate').length;
+      if (cntEmp) cntEmp.textContent = allUsers.filter(u => u.role === 'employer').length;
+      if (cntAdm) cntAdm.textContent = allUsers.filter(u => u.role === 'admin').length;
+
+      const sortedUsers = [...allUsers]
+        .filter(u => activeDemoRoleFilter === 'all' || u.role === activeDemoRoleFilter)
+        .sort((a, b) => {
+          const rank = u => {
+            if (u.id === 'USR-ADMIN-1' || u.rbacRoleId === 'ROLE-SUPER-ADMIN') return 4;
+            if (u.role === 'admin') return 3;
+            if (u.role === 'employer') return 2;
+            return 1;
+          };
+          return rank(a) - rank(b);
+        });
+
+      container.innerHTML = sortedUsers
+        .map(u => {
+          let roleBadge = '';
+          let subInfo = '';
+          let cardStyle = '';
+          let btnClass = 'btn-outline';
+          const lockBadge = u.status === 'LOCKED' ? `<span class="badge badge-danger">Đã khóa</span>` : '';
+
+          if (u.role === 'candidate') {
+            roleBadge = `<span class="badge badge-sky">Ứng viên tìm việc</span>`;
+            subInfo = `${escapeHtml(u.email)}${u.phone ? ' — SĐT: ' + escapeHtml(u.phone) : ''}`;
+          } else if (u.role === 'employer') {
+            roleBadge = `<span class="badge badge-verified">Nhà tuyển dụng</span>`;
+            subInfo = `${escapeHtml(u.companyName)} (MST ${escapeHtml(u.mst)})`;
+          } else {
+            const isSuper = u.id === 'USR-ADMIN-1' || u.rbacRoleId === 'ROLE-SUPER-ADMIN';
+            const effPerms = typeof getUserEffectivePermissions === 'function' ? getUserEffectivePermissions(u) : [];
+            const totalPerms = typeof ADMIN_PERMISSION_LIST !== 'undefined' ? ADMIN_PERMISSION_LIST.length : 8;
+            const rbacObj = typeof getUserRbacRole === 'function' ? getUserRbacRole(u) : null;
+
+            if (isSuper) {
+              roleBadge = `<span class="badge badge-verified">🛡️ Super Admin (${totalPerms}/${totalPerms} quyền)</span>`;
+              subInfo = `<strong>${escapeHtml(u.email)}</strong> — Toàn quyền Quản trị, Danh mục &amp; Phân quyền RBAC`;
+              cardStyle = 'background:#f0fdf4; border-color:var(--jade-border);';
+              btnClass = 'btn-primary';
+            } else {
+              roleBadge = `<span class="badge badge-pending">🔍 Kiểm duyệt viên (${effPerms.length}/${totalPerms} quyền)</span>`;
+              subInfo = `${escapeHtml(u.email)} — Nhóm: ${escapeHtml(rbacObj ? rbacObj.name : 'Giới hạn quyền')} (Dùng để test khóa RBAC)`;
+            }
+          }
+
+          return `
+          <div class="account-item" style="${cardStyle}">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px;">
+                <strong style="font-size:14.5px; color:var(--ink-navy);">${escapeHtml(u.name)}</strong>
+                ${roleBadge}
+                ${lockBadge}
+              </div>
+              <div style="font-size:12.5px; color:var(--ink-muted);">${subInfo}</div>
+            </div>
+            <button type="button" class="btn ${btnClass} btn-sm" style="flex-shrink:0;" onclick="oneClickLogin('${escapeHtml(u.email)}')">
+              Đăng nhập
+            </button>
+          </div>
+        `;
+        })
+        .join('');
+    }
+  </script>
+</body>
+</html>

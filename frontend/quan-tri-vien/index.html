@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân hệ Quản trị viên — ViecLamViet (Quản lý MongoDB, Ngành nghề, Kiểm duyệt 3 KHÔNG & MST)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230284C7'/%3E%3Crect x='11' y='16' width='26' height='19' rx='4' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M18 16v-2.5A2.5 2.5 0 0 1 20.5 11h7A2.5 2.5 0 0 1 30 13.5V16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/global.css" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+
+  <!-- Header trang Quản trị viên -->
+  <div id="portal-top-header"></div>
+
+  <div class="portal-layout">
+    <!-- Sidebar Admin -->
+    <aside class="portal-sidebar">
+      <div>
+        <div class="portal-org-box" style="background:var(--jade-bg); border-color:var(--jade-border);">
+          <span class="badge badge-verified" id="adm-sidebar-role-badge">Hệ thống Quản trị Tập trung</span>
+          <div class="portal-org-name" style="color:var(--ink-navy);" id="adm-sidebar-name">Ban Quản Trị ViecLamViet</div>
+          <div class="portal-org-sub" id="adm-sidebar-perm-summary">MongoDB Database: <code>vieclamviet_db</code></div>
+        </div>
+
+        <ul class="portal-menu">
+          <li>
+            <button type="button" class="portal-menu-btn active" id="adm-nav-users" onclick="switchAdminTab('users')">
+              <span>Quản lý tài khoản</span>
+              <span class="badge badge-sky" id="adm-badge-users">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-rbac" onclick="switchAdminTab('rbac')">
+              <span>Phân quyền &amp; Vai trò</span>
+              <span class="badge badge-sky" id="adm-badge-rbac">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-catalogs" onclick="switchAdminTab('catalogs')">
+              <span>Ngành nghề &amp; Danh mục</span>
+              <span class="badge badge-sky" id="adm-badge-catalogs">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-jobs" onclick="switchAdminTab('jobs')">
+              <span>Duyệt tin tuyển dụng</span>
+              <span class="badge badge-pending" id="adm-badge-jobs">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-companies" onclick="switchAdminTab('companies')">
+              <span>Xác thực MST doanh nghiệp</span>
+              <span class="badge badge-sky" id="adm-badge-companies">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-reviews" onclick="switchAdminTab('reviews')">
+              <span>Đánh giá &amp; Lịch hẹn</span>
+              <span class="badge badge-sky" id="adm-badge-reviews">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="portal-menu-btn" id="adm-nav-reports" onclick="switchAdminTab('reports')">
+              <span>Khiếu nại &amp; 3 KHÔNG</span>
+              <span class="badge badge-danger" id="adm-badge-reports">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div style="background:var(--sky-canvas); border:1px solid var(--line-sky); padding:13px; border-radius:var(--radius-sm); font-size:12.5px; color:var(--ink-body);">
+        <div style="font-weight:700; color:var(--ink-navy); margin-bottom:4px;">Cài đặt bảo mật:</div>
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; background:#fff;" onclick="openAdminAccountModal()">
+          ⚙️ Cài đặt Tài khoản &amp; Đổi mật khẩu
+        </button>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính Admin -->
+    <main class="portal-main">
+      <!-- Dải trạng thái kết nối trực tiếp MongoDB -->
+      <div class="admin-mongo-card" id="adm-mongo-banner">
+        <div class="admin-mongo-meta">
+          <span class="mongo-status-pill" id="adm-mongo-status-pill">
+            <span class="mongo-dot"></span>
+            <span id="adm-mongo-status-text">Đang kết nối MongoDB...</span>
+          </span>
+          <span style="font-size:13px; color:var(--ink-body);" id="adm-mongo-meta-text">
+            URI: <code>mongodb://localhost:27017/vieclamviet_db</code>
+          </span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="adm-sync-mongo-btn" onclick="syncFromMongoDB(true)">
+            🔄 Đồng bộ từ MongoDB
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="adm-reset-seed-btn" onclick="resetAllDemoData()">
+            Khôi phục dữ liệu mẫu
+          </button>
+        </div>
+      </div>
+
+      <!-- Hộp nhắc phân biệt rõ khi đang đăng nhập bằng tài khoản Kiểm duyệt viên giới hạn quyền -->
+      <div id="adm-rbac-limited-notice" style="display:none; background:#fffbeb; border:1.5px solid var(--amber-border); border-radius:var(--radius-md); padding:12px 18px; margin-bottom:18px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="font-size:13px; color:#92400e; line-height:1.5; flex:1; min-width:220px;" id="adm-rbac-limited-text"></div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="switchToSuperAdminLogin()">
+          🔐 Chuyển sang Super Admin (8/8 quyền)
+        </button>
+      </div>
+
+      <div class="admin-header-banner">
+        <div>
+          <h1 style="font-size:22px; font-weight:800; color:var(--ink-navy); letter-spacing:-0.02em;">
+            Trung tâm Quản trị Hệ thống &amp; Dữ liệu MongoDB
+          </h1>
+          <p style="font-size:13.5px; color:var(--ink-body); margin-top:2px;">
+            Quản lý tập trung 13 Collections: Tài khoản, Phân quyền RBAC, Ngành nghề, Khu vực KCN, Tin tuyển dụng, MST &amp; 3 KHÔNG.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="adm-banner-user-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportAdminUsersCSV()">
+            Xuất báo cáo tài khoản (CSV)
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAdminUserModal()">
+            + Tạo tài khoản người dùng
+          </button>
+        </div>
+      </div>
+
+      <!-- Thống kê toàn sàn -->
+      <div class="stats-grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Tổng tài khoản người dùng</div>
+          <div class="stat-value" id="adm-stat-total-users">0</div>
+          <div class="stat-note" id="adm-stat-users-sub">Ứng viên, HR &amp; Admin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Danh mục Ngành &amp; Khu vực</div>
+          <div class="stat-value" id="adm-stat-catalogs">0</div>
+          <div class="stat-note" id="adm-stat-catalogs-sub">0 Ngành · 0 Khu vực KCN</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Việc làm đang niêm yết</div>
+          <div class="stat-value" id="adm-stat-active-jobs">0</div>
+          <div class="stat-note" id="adm-stat-jobs-sub">0 Chờ duyệt · 0 Cảnh báo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lịch hẹn &amp; Đánh giá công ty</div>
+          <div class="stat-value" id="adm-stat-interviews">0</div>
+          <div class="stat-note" id="adm-stat-reviews-sub">0 Lịch hẹn · 0 Đánh giá</div>
+        </div>
+      </div>
+
+      <!-- TAB 1: QUẢN LÝ TÀI KHOẢN NGƯỜI DÙNG -->
+      <div id="adm-section-users">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Danh sách tài khoản người dùng toàn hệ thống</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Tìm kiếm, lọc theo vai trò, cấp lại mật khẩu chuẩn (Chữ hoa + Ký tự đặc biệt) hoặc khóa/mở khóa tài khoản.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAdminUserModal()">
+              + Thêm tài khoản mới
+            </button>
+          </div>
+
+          <!-- Bộ lọc tìm kiếm tài khoản -->
+          <div class="admin-user-filter-bar">
+            <input
+              type="text"
+              id="adm-user-search"
+              class="form-control"
+              placeholder="🔍 Tìm theo họ tên, email, số điện thoại hoặc tên công ty..."
+              oninput="renderAdminPortal()"
+            />
+            <select id="adm-user-role-filter" class="form-control" onchange="renderAdminPortal()">
+              <option value="ALL">Tất cả vai trò</option>
+              <option value="candidate">Ứng viên tìm việc</option>
+              <option value="employer">Nhà tuyển dụng (Doanh nghiệp)</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+            <select id="adm-user-status-filter" class="form-control" onchange="renderAdminPortal()">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="ACTIVE">Đang hoạt động</option>
+              <option value="LOCKED">Đã bị khóa</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tài khoản &amp; Liên hệ</th>
+                  <th>Vai trò &amp; Đơn vị</th>
+                  <th>Hoạt động trên sàn</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác quản trị</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1B: PHÂN QUYỀN & MA TRẬN VAI TRÒ (RBAC - MONGODB role_permissions) -->
+      <div id="adm-section-rbac" style="display:none;">
+        <div class="panel-card" style="margin-bottom:20px;">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Quản lý Nhóm Vai trò &amp; Phân quyền Hệ thống (RBAC)</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">
+                Đồng bộ trực tiếp với MongoDB collection <code>role_permissions</code>. Khi đăng nhập, hệ thống tự động khóa các phân hệ &amp; thao tác ngoài phạm vi quyền được cấp.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAdminRoleModal()">
+              + Tạo nhóm quyền Admin mới
+            </button>
+          </div>
+
+          <div class="rbac-roles-grid" id="admin-rbac-roles-grid"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Ma trận Phân quyền Chi tiết (Tích chọn lưu trực tiếp MongoDB)</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">
+                Bật hoặc tắt từng quyền cụ thể cho các nhóm Quản trị / Kiểm duyệt viên. Nhóm <strong>Super Admin</strong> luôn giữ đủ 8/8 quyền để đảm bảo an toàn hệ thống.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('users')">
+              👤 Gán quyền cho từng tài khoản →
+            </button>
+          </div>
+
+          <div class="table-responsive" id="admin-rbac-matrix-wrap"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUẢN LÝ NGÀNH NGHỀ & DANH MỤC (ITEMS 1 & 2 MỚI) -->
+      <div id="adm-section-catalogs" style="display:none;">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Quản lý Danh mục Ngành nghề, Khu vực KCN &amp; Phúc lợi</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Dữ liệu lưu tại MongoDB collections (<code>categories</code>, <code>locations</code>, <code>perk_tags</code>) và tự động đồng bộ lên bộ lọc Trang chủ &amp; Trang Đăng tin HR.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="adm-cat-action-btn" onclick="openAdminCatalogModal()">
+                + Thêm ngành nghề mới
+              </button>
+            </div>
+          </div>
+
+          <!-- Banner thông báo có đề xuất Ngành nghề / KCN mới từ Doanh nghiệp chờ duyệt -->
+          <div id="adm-catalog-pending-banner" style="display:none;"></div>
+
+          <!-- Sub-tabs danh mục -->
+          <div class="admin-subtab-bar">
+            <button type="button" class="admin-subtab-btn active" id="adm-subtab-cat-btn" onclick="switchAdminCatalogSubtab('categories')">
+              🏭 Danh mục Ngành nghề / Nghề nghiệp (<span id="adm-count-categories">0</span>)
+            </button>
+            <button type="button" class="admin-subtab-btn" id="adm-subtab-loc-btn" onclick="switchAdminCatalogSubtab('locations')">
+              📍 Khu vực &amp; Khu công nghiệp (<span id="adm-count-locations">0</span>)
+            </button>
+            <button type="button" class="admin-subtab-btn" id="adm-subtab-perk-btn" onclick="switchAdminCatalogSubtab('perks')">
+              🎁 Nhãn Phúc lợi lọc nhanh (<span id="adm-count-perks">0</span>)
+            </button>
+          </div>
+
+          <!-- Bảng 1: Danh mục Ngành nghề -->
+          <div id="adm-subpanel-categories">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã &amp; Icon</th>
+                    <th>Tên ngành nghề / Nghề nghiệp</th>
+                    <th>Mô tả phạm vi công việc</th>
+                    <th>Số việc làm gắn ngành</th>
+                    <th>Thứ tự</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-categories-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng 2: Khu vực & KCN -->
+          <div id="adm-subpanel-locations" style="display:none;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã</th>
+                    <th>Tên Khu vực / Tỉnh thành</th>
+                    <th>Vùng miền</th>
+                    <th>Cụm KCN trọng điểm</th>
+                    <th>Số việc làm</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-locations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng 3: Nhãn Phúc lợi -->
+          <div id="adm-subpanel-perks" style="display:none;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã</th>
+                    <th>Nhãn hiển thị (Label)</th>
+                    <th>Từ khóa quét trong tin tuyển dụng</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-perks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DUYỆT TIN TUYỂN DỤNG (ITEM 5 NÂNG CẤP) -->
+      <div id="adm-section-jobs" style="display:none;">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Rà soát và kiểm duyệt tin tuyển dụng toàn sàn</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Hệ thống tự động quét và gắn cờ cảnh báo đối với các tin đăng chứa từ khóa thu phí, việc nhẹ lương cao hoặc thiếu MST.</p>
+            </div>
+          </div>
+
+          <div class="admin-toolbar-flex">
+            <div style="flex:1; min-width:240px;">
+              <input
+                type="text"
+                id="adm-job-search"
+                class="form-control"
+                placeholder="🔍 Tìm theo chức danh công việc, tên công ty hoặc MST..."
+                oninput="renderAdminJobsTable()"
+              />
+            </div>
+            <div style="min-width:180px;">
+              <select id="adm-job-cat-filter" class="form-control" onchange="renderAdminJobsTable()">
+                <option value="ALL">Tất cả ngành nghề</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-filter-pills" id="adm-job-status-pills">
+            <button type="button" class="admin-pill-btn active" data-job-status="ALL" onclick="setAdminJobStatusFilter('ALL')">
+              Tất cả (<span id="adm-job-count-all">0</span>)
+            </button>
+            <button type="button" class="admin-pill-btn" data-job-status="PENDING" onclick="setAdminJobStatusFilter('PENDING')">
+              Chờ duyệt (<span id="adm-job-count-pending">0</span>)
+            </button>
+            <button type="button" class="admin-pill-btn" data-job-status="RISK" onclick="setAdminJobStatusFilter('RISK')">
+              Cảnh báo 3 KHÔNG (<span id="adm-job-count-risk">0</span>)
+            </button>
+            <button type="button" class="admin-pill-btn" data-job-status="APPROVED" onclick="setAdminJobStatusFilter('APPROVED')">
+              Đang niêm yết (<span id="adm-job-count-approved">0</span>)
+            </button>
+            <button type="button" class="admin-pill-btn" data-job-status="REJECTED" onclick="setAdminJobStatusFilter('REJECTED')">
+              Đã chặn (<span id="adm-job-count-rejected">0</span>)
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tin tuyển dụng &amp; Doanh nghiệp</th>
+                  <th>Ngành nghề &amp; Lương niêm yết</th>
+                  <th>Đánh giá tiêu chuẩn 3 KHÔNG</th>
+                  <th>Trạng thái</th>
+                  <th>Quyết định &amp; Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-jobs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: XÁC THỰC MÃ SỐ THUẾ DOANH NGHIỆP -->
+      <div id="adm-section-companies" style="display:none;">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Xác thực Mã số thuế (MST) &amp; Pháp nhân Doanh nghiệp</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Đối chiếu Giấy phép đăng ký kinh doanh và cấp dấu xác thực MST cho các nhà máy, công ty đăng ký tuyển dụng.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAdminCompanyModal()">
+              + Thêm Doanh nghiệp xác thực
+            </button>
+          </div>
+
+          <div class="admin-toolbar-flex">
+            <div style="flex:1; min-width:240px;">
+              <input
+                type="text"
+                id="adm-company-search"
+                class="form-control"
+                placeholder="🔍 Tìm theo tên doanh nghiệp, mã số thuế hoặc địa chỉ..."
+                oninput="renderAdminCompaniesTable()"
+              />
+            </div>
+            <div class="admin-filter-pills" style="margin-bottom:0;">
+              <button type="button" class="admin-pill-btn active" data-comp-status="ALL" onclick="setAdminCompanyStatusFilter('ALL')">
+                Tất cả (<span id="adm-comp-count-all">0</span>)
+              </button>
+              <button type="button" class="admin-pill-btn" data-comp-status="PENDING" onclick="setAdminCompanyStatusFilter('PENDING')">
+                Chờ kiểm tra (<span id="adm-comp-count-pending">0</span>)
+              </button>
+              <button type="button" class="admin-pill-btn" data-comp-status="VERIFIED" onclick="setAdminCompanyStatusFilter('VERIFIED')">
+                Đã xác thực (<span id="adm-comp-count-verified">0</span>)
+              </button>
+              <button type="button" class="admin-pill-btn" data-comp-status="REJECTED" onclick="setAdminCompanyStatusFilter('REJECTED')">
+                Từ chối (<span id="adm-comp-count-rejected">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên pháp lý doanh nghiệp</th>
+                  <th>Mã số thuế</th>
+                  <th>Thông tin giấy phép &amp; Địa chỉ</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-companies-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ĐÁNH GIÁ CÔNG TY & GIÁM SÁT LỊCH HẸN TOÀN SÀN (ITEM 3 MỚI) -->
+      <div id="adm-section-reviews" style="display:none;">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Giám sát Lịch hẹn phỏng vấn &amp; Kiểm duyệt Đánh giá doanh nghiệp</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Giám sát toàn bộ tiến độ phỏng vấn trên sàn (kể cả lịch đã bị huỷ) và kiểm duyệt các phản hồi từ người lao động.</p>
+            </div>
+          </div>
+
+          <!-- Sub-tabs Lịch hẹn & Đánh giá -->
+          <div class="admin-subtab-bar">
+            <button type="button" class="admin-subtab-btn active" id="adm-subtab-int-btn" onclick="switchAdminReviewSubtab('interviews')">
+              📅 Giám sát Lịch hẹn phỏng vấn toàn sàn (<span id="adm-count-interviews">0</span>)
+            </button>
+            <button type="button" class="admin-subtab-btn" id="adm-subtab-rev-btn" onclick="switchAdminReviewSubtab('reviews')">
+              ⭐ Kiểm duyệt Đánh giá Doanh nghiệp (<span id="adm-count-reviews">0</span>)
+            </button>
+          </div>
+
+          <!-- Bảng 1: Giám sát Lịch hẹn phỏng vấn toàn sàn -->
+          <div id="adm-subpanel-interviews">
+            <div class="admin-toolbar-flex">
+              <div style="flex:1; min-width:240px;">
+                <input
+                  type="text"
+                  id="adm-interview-search"
+                  class="form-control"
+                  placeholder="🔍 Tìm theo tên ứng viên, SĐT, tên công ty hoặc vị trí..."
+                  oninput="renderAdminInterviewsTable()"
+                />
+              </div>
+              <div class="admin-filter-pills" style="margin-bottom:0;">
+                <button type="button" class="admin-pill-btn active" data-int-status="ALL" onclick="setAdminInterviewStatusFilter('ALL')">
+                  Tất cả (<span id="adm-int-count-all">0</span>)
+                </button>
+                <button type="button" class="admin-pill-btn" data-int-status="PENDING" onclick="setAdminInterviewStatusFilter('PENDING')">
+                  Chờ duyệt (<span id="adm-int-count-pending">0</span>)
+                </button>
+                <button type="button" class="admin-pill-btn" data-int-status="CONFIRMED" onclick="setAdminInterviewStatusFilter('CONFIRMED')">
+                  Đã xác nhận (<span id="adm-int-count-confirmed">0</span>)
+                </button>
+                <button type="button" class="admin-pill-btn" data-int-status="HIRED" onclick="setAdminInterviewStatusFilter('HIRED')">
+                  Đạt / Nhận việc (<span id="adm-int-count-hired">0</span>)
+                </button>
+                <button type="button" class="admin-pill-btn" data-int-status="CANCELLED" onclick="setAdminInterviewStatusFilter('CANCELLED')">
+                  Huỷ hẹn (<span id="adm-int-count-cancelled">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ứng viên &amp; Liên hệ</th>
+                    <th>Vị trí ứng tuyển &amp; Công ty</th>
+                    <th>Ngày &amp; Khung giờ</th>
+                    <th>Hình thức</th>
+                    <th>Trạng thái</th>
+                    <th>Ghi chú &amp; Quyết định HR</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-interviews-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng 2: Kiểm duyệt Đánh giá Doanh nghiệp -->
+          <div id="adm-subpanel-reviews" style="display:none;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Doanh nghiệp được đánh giá</th>
+                    <th>Người gửi đánh giá</th>
+                    <th>Điểm số</th>
+                    <th>Nội dung nhận xét thực tế</th>
+                    <th>Thời gian</th>
+                    <th>Thao tác kiểm duyệt</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reviews-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: KHIẾU NẠI & BỘ TỪ KHÓA CẤM 3 KHÔNG (ITEM 4 MỚI) -->
+      <div id="adm-section-reports" style="display:none;">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <h2 class="panel-card-title">Xử lý Khiếu nại vi phạm &amp; Bộ từ khóa cấm "3 KHÔNG"</h2>
+              <p style="font-size:13px; color:var(--ink-muted);">Bảo vệ người lao động khỏi các chiêu trò thu phí đặt cọc, phí đồng phục, việc nhẹ lương cao và đa cấp.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="adminScanAllJobsForBannedKeywords()">
+                🔍 Quét lại toàn bộ tin đăng
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openAdminKeywordModal()">
+                + Thêm từ khóa cấm
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-tabs Khiếu nại & Từ khóa cấm -->
+          <div class="admin-subtab-bar">
+            <button type="button" class="admin-subtab-btn active" id="adm-subtab-rep-btn" onclick="switchAdminReportSubtab('reports')">
+              ⚠️ Danh sách báo cáo vi phạm (<span id="adm-count-reports">0</span>)
+            </button>
+            <button type="button" class="admin-subtab-btn" id="adm-subtab-kw-btn" onclick="switchAdminReportSubtab('keywords')">
+              🛡️ Bộ từ khóa cấm "3 KHÔNG" (<span id="adm-count-keywords">0</span>)
+            </button>
+          </div>
+
+          <!-- Bảng 1: Danh sách báo cáo vi phạm từ ứng viên -->
+          <div id="adm-subpanel-reports">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Người gửi báo cáo</th>
+                    <th>Đơn vị bị phản ánh</th>
+                    <th>Nội dung vi phạm</th>
+                    <th>Trạng thái</th>
+                    <th>Chế tài xử lý</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reports-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng 2: Bộ từ khóa cấm 3 KHÔNG -->
+          <div id="adm-subpanel-keywords" style="display:none;">
+            <div style="background:var(--sky-canvas); border:1px solid var(--line-sky); border-radius:10px; padding:12px 16px; margin-bottom:14px; font-size:13px; color:var(--ink-body);">
+              <strong>Cơ chế tự động:</strong> Khi Nhà tuyển dụng soạn tin tuyển dụng, hệ thống đối chiếu nội dung với bộ từ khóa bên dưới. Nếu xuất hiện bất kỳ từ khóa đang kích hoạt nào, tin đăng sẽ tự động bị gắn cờ <em>"Cảnh báo vi phạm 3 KHÔNG"</em> và chuyển vào mục <strong>Chờ duyệt</strong> để Admin rà soát.
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã</th>
+                    <th>Từ khóa cấm vi phạm</th>
+                    <th>Nhóm vi phạm</th>
+                    <th>Mức độ nghiêm trọng</th>
+                    <th>Trạng thái quét</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-keywords-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: THÊM MỚI / CHỈNH SỬA TÀI KHOẢN NGƯỜI DÙNG -->
+  <div class="modal-backdrop" id="modal-admin-user">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="adm-user-modal-title">Tạo tài khoản người dùng mới</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-user')">×</button>
+      </div>
+      <form onsubmit="submitAdminUserForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-edit-user-id" />
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-user-role">Vai trò tài khoản</label>
+              <select id="adm-user-role" class="form-control" onchange="toggleAdminUserRoleFields()">
+                <option value="candidate">Ứng viên tìm việc</option>
+                <option value="employer">Nhà tuyển dụng (Doanh nghiệp)</option>
+                <option value="admin">Quản trị viên (Admin)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-user-status">Trạng thái hoạt động</label>
+              <select id="adm-user-status" class="form-control">
+                <option value="ACTIVE">Đang hoạt động (Cho phép đăng nhập)</option>
+                <option value="LOCKED">Tạm khóa (Chặn đăng nhập)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-user-name">Họ và tên người dùng</label>
+              <input type="text" id="adm-user-name" class="form-control" placeholder="Ví dụ: Nguyễn Minh Tuấn" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-user-phone">Số điện thoại</label>
+              <input type="text" id="adm-user-phone" class="form-control" placeholder="Ví dụ: 0988112233" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-user-email">Địa chỉ Email đăng nhập</label>
+              <input type="email" id="adm-user-email" class="form-control" placeholder="Ví dụ: tuan.nguyen@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-user-password">Mật khẩu cấp phát (Chữ Hoa + Ký tự đặc biệt)</label>
+              <div class="pw-input-wrap">
+                <input type="password" id="adm-user-password" class="form-control" value="ViecLam@2026" oninput="renderPasswordRulesChecklist('adm-user-password', 'adm-user-pw-checklist')" />
+                <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('adm-user-password', this)">👁 Hiện</button>
+              </div>
+            </div>
+          </div>
+          <div class="pw-checklist-box" id="adm-user-pw-checklist" style="margin-bottom:12px;"></div>
+
+          <!-- Trường chọn Nhóm quyền RBAC cho Quản trị viên -->
+          <div id="adm-user-rbac-fields" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="adm-user-rbac-role">Nhóm quyền Quản trị (RBAC Role)</label>
+              <select id="adm-user-rbac-role" class="form-control"></select>
+              <div style="font-size:11.5px; color:var(--ink-muted); margin-top:4px;">
+                Quyền hạn cụ thể của tài khoản sẽ tuân theo nhóm quyền được chọn (có thể tùy biến thêm tại nút <strong>Phân quyền</strong>).
+              </div>
+            </div>
+          </div>
+
+          <!-- Trường bổ sung cho Nhà tuyển dụng -->
+          <div id="adm-user-emp-fields" style="display:none;">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="adm-user-company">Tên doanh nghiệp</label>
+                <input type="text" id="adm-user-company" class="form-control" placeholder="Ví dụ: Công ty TNHH Cơ khí Đông Anh" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adm-user-mst">Mã số thuế (MST)</label>
+                <input type="text" id="adm-user-mst" class="form-control" placeholder="Ví dụ: 0109988776" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-user-location">Khu vực / Tỉnh thành</label>
+            <select id="adm-user-location" class="form-control"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-user')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thông tin tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: THÊM / SỬA NGÀNH NGHỀ (ITEM 1) -->
+  <div class="modal-backdrop" id="modal-admin-category">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="adm-cat-modal-title">Thêm Ngành nghề / Nghề nghiệp mới</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-category')">×</button>
+      </div>
+      <form onsubmit="submitAdminCategoryForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-cat-edit-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-cat-name">Tên Ngành nghề / Nghề nghiệp</label>
+              <input type="text" id="adm-cat-name" class="form-control" placeholder="Ví dụ: Cơ khí / Chế tạo máy" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-cat-icon">Biểu tượng (Icon / Emoji)</label>
+              <input type="text" id="adm-cat-icon" class="form-control" placeholder="Ví dụ: ⚙️ hoặc 🏭" value="🏭" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adm-cat-desc">Mô tả phạm vi công việc</label>
+            <textarea id="adm-cat-desc" rows="2" class="form-control" placeholder="Ví dụ: Vận hành máy tiện phay CNC, hàn xì, gia công cơ khí chính xác..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-cat-order">Thứ tự hiển thị trên bộ lọc</label>
+              <input type="number" id="adm-cat-order" class="form-control" value="1" min="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-cat-active">Trạng thái kích hoạt</label>
+              <select id="adm-cat-active" class="form-control">
+                <option value="true">Đang hiển thị trên bộ lọc Trang chủ</option>
+                <option value="false">Tạm ẩn</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-category')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu ngành nghề</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: THÊM / SỬA KHU VỰC KCN (ITEM 2) -->
+  <div class="modal-backdrop" id="modal-admin-location">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="adm-loc-modal-title">Thêm Khu vực &amp; Khu công nghiệp mới</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-location')">×</button>
+      </div>
+      <form onsubmit="submitAdminLocationForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-loc-edit-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-loc-name">Tên Khu vực / Tỉnh thành</label>
+              <input type="text" id="adm-loc-name" class="form-control" placeholder="Ví dụ: Vĩnh Phúc / KCN Khai Quang" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-loc-region">Vùng miền</label>
+              <select id="adm-loc-region" class="form-control">
+                <option value="Miền Bắc">Miền Bắc</option>
+                <option value="Miền Trung">Miền Trung</option>
+                <option value="Miền Nam">Miền Nam</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adm-loc-iz">Danh sách Cụm Khu công nghiệp</label>
+            <input type="text" id="adm-loc-iz" class="form-control" placeholder="Ví dụ: KCN Khai Quang, Bình Xuyên, Bá Thiện 1-2" />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-loc-active">Trạng thái</label>
+            <select id="adm-loc-active" class="form-control">
+              <option value="true">Kích hoạt (Hiển thị trong dropdown chọn khu vực)</option>
+              <option value="false">Tạm ẩn</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-location')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu khu vực</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: THÊM / SỬA PHÚC LỢI CHUẨN (ITEM 2) -->
+  <div class="modal-backdrop" id="modal-admin-perktag">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="adm-perk-modal-title">Thêm Nhãn phúc lợi lọc nhanh</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-perktag')">×</button>
+      </div>
+      <form onsubmit="submitAdminPerkTagForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-perk-edit-id" />
+          <div class="form-group">
+            <label class="form-label" for="adm-perk-label">Nhãn hiển thị trên nút bấm (Label)</label>
+            <input type="text" id="adm-perk-label" class="form-control" placeholder="Ví dụ: Có thưởng tháng 13" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adm-perk-keyword">Từ khóa nhận diện trong mô tả tin</label>
+            <input type="text" id="adm-perk-keyword" class="form-control" placeholder="Ví dụ: Thưởng tháng 13" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-perk-active">Trạng thái</label>
+            <select id="adm-perk-active" class="form-control">
+              <option value="true">Hiển thị trên dải nút lọc nhanh Trang chủ</option>
+              <option value="false">Tạm ẩn</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-perktag')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu nhãn phúc lợi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: THÊM / SỬA TỪ KHÓA CẤM 3 KHÔNG (ITEM 4) -->
+  <div class="modal-backdrop" id="modal-admin-keyword">
+    <div class="modal-dialog">
+      <div class="modal-header" style="background:var(--crimson-bg);">
+        <div class="modal-title" style="color:var(--crimson-alert);" id="adm-kw-modal-title">Thêm Từ khóa cấm "3 KHÔNG"</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-keyword')">×</button>
+      </div>
+      <form onsubmit="submitAdminKeywordForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-kw-edit-id" />
+          <div class="form-group">
+            <label class="form-label" for="adm-kw-text">Từ khóa cấm (Hệ thống quét không phân biệt chữ hoa/thường)</label>
+            <input type="text" id="adm-kw-text" class="form-control" placeholder="Ví dụ: đóng tiền cọc, phí khám sức khỏe..." />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-kw-group">Nhóm vi phạm</label>
+              <select id="adm-kw-group" class="form-control">
+                <option value="Thu phí trái phép">Thu phí trái phép</option>
+                <option value="Việc ảo / Đa cấp">Việc ảo / Đa cấp</option>
+                <option value="Lừa đảo nạp tiền">Lừa đảo nạp tiền</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-kw-severity">Mức độ nghiêm trọng</label>
+              <select id="adm-kw-severity" class="form-control">
+                <option value="HIGH">Nghiêm trọng (Chặn & Cảnh báo ngay)</option>
+                <option value="MEDIUM">Trung bình (Gắn cờ kiểm tra)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-kw-active">Trạng thái quét tự động</label>
+            <select id="adm-kw-active" class="form-control">
+              <option value="true">Đang kích hoạt quét tin đăng</option>
+              <option value="false">Tạm dừng quét</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-keyword')">Hủy</button>
+          <button type="submit" class="btn btn-danger-soft">Lưu từ khóa cấm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: THÊM DOANH NGHIỆP XÁC THỰC MST -->
+  <div class="modal-backdrop" id="modal-admin-company">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Thêm Pháp nhân Doanh nghiệp mới</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-company')">×</button>
+      </div>
+      <form onsubmit="submitAdminCompanyForm(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="adm-comp-name">Tên pháp lý đầy đủ của doanh nghiệp</label>
+            <input type="text" id="adm-comp-name" class="form-control" placeholder="Ví dụ: Công ty TNHH Cơ điện Hà Nội" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-comp-mst">Mã số thuế (10 hoặc 13 số)</label>
+              <input type="text" id="adm-comp-mst" class="form-control" placeholder="Ví dụ: 0108923456" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-comp-status">Trạng thái phê duyệt</label>
+              <select id="adm-comp-status" class="form-control">
+                <option value="VERIFIED">Đã xác thực hợp lệ</option>
+                <option value="PENDING">Chờ kiểm tra</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-comp-license">Thông tin Giấy phép kinh doanh &amp; Địa chỉ</label>
+            <textarea id="adm-comp-license" rows="2" class="form-control" placeholder="GPKD số 0108923456 do Sở KH&ĐT cấp · Lô A5 KCN..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-company')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu doanh nghiệp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: CÀI ĐẶT BẢO MẬT & ĐỔI MẬT KHẨU TÀI KHOẢN ADMIN (ITEM 5) -->
+  <div class="modal-backdrop" id="modal-admin-account">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Cài đặt Tài khoản &amp; Bảo mật Quản trị viên</div>
+          <div style="font-size:12px; color:var(--jade-trust); font-weight:600;">Quyền quản trị cấp cao trên hệ thống ViecLamViet</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-account')">×</button>
+      </div>
+      <form onsubmit="submitAdminAccountUpdate(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-acct-name">Họ và tên Quản trị viên</label>
+              <input type="text" id="adm-acct-name" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-acct-phone">Số điện thoại liên hệ</label>
+              <input type="text" id="adm-acct-phone" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adm-acct-email">Email đăng nhập Quản trị viên</label>
+            <input type="email" id="adm-acct-email" class="form-control" />
+          </div>
+
+          <div class="form-group" style="margin-bottom:4px;">
+            <label class="form-label" for="adm-acct-password">Đổi mật khẩu Admin mới (Chữ HOA + Ký tự đặc biệt + Tối thiểu 6 ký tự)</label>
+            <div class="pw-input-wrap">
+              <input type="password" id="adm-acct-password" class="form-control" placeholder="Để trống nếu không muốn đổi mật khẩu..." oninput="renderPasswordRulesChecklist('adm-acct-password', 'adm-acct-pw-checklist')" />
+              <button type="button" class="pw-toggle-eye-btn" onclick="togglePasswordVisibility('adm-acct-password', this)">👁 Hiện</button>
+            </div>
+            <div class="pw-checklist-box" id="adm-acct-pw-checklist"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-account')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu cập nhật Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 8: XEM CHI TIẾT TIN TUYỂN DỤNG & CẢNH BÁO 3 KHÔNG -->
+  <div class="modal-backdrop" id="modal-admin-job-detail">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="adm-jobdetail-title">Chi tiết tin tuyển dụng</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-job-detail')">×</button>
+      </div>
+      <div class="modal-body" id="adm-jobdetail-body"></div>
+      <div class="modal-footer" id="adm-jobdetail-footer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: TẠO MỚI / CHỈNH SỬA NHÓM QUYỀN RBAC (MONGODB role_permissions) -->
+  <div class="modal-backdrop" id="modal-admin-role">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="adm-role-modal-title">Tạo nhóm quyền Quản trị mới</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Lưu trực tiếp vào collection <code>role_permissions</code> trên MongoDB</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-role')">×</button>
+      </div>
+      <form onsubmit="submitAdminRoleForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-role-edit-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-role-name">Tên nhóm vai trò quản trị</label>
+              <input type="text" id="adm-role-name" class="form-control" placeholder="Ví dụ: Chuyên viên Hỗ trợ Ứng viên" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-role-badge">Màu nhãn hiển thị</label>
+              <select id="adm-role-badge" class="form-control">
+                <option value="badge-sky">Xanh dương (Kiểm duyệt / Vận hành)</option>
+                <option value="badge-verified">Xanh ngọc (Quản trị cấp cao)</option>
+                <option value="badge-pending">Vàng cam (Chuyên trách nghiệp vụ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adm-role-desc">Mô tả phạm vi trách nhiệm</label>
+            <input type="text" id="adm-role-desc" class="form-control" placeholder="Ví dụ: Phụ trách kiểm tra lịch phỏng vấn và hỗ trợ khiếu nại..." />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <label class="form-label" style="margin-bottom:0;">Tích chọn các quyền được phép truy cập &amp; thao tác:</label>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11.5px;" onclick="setAllRoleModalPermissions(true)">Chọn tất cả</button>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11.5px;" onclick="setAllRoleModalPermissions(false)">Bỏ chọn</button>
+              </div>
+            </div>
+            <div class="rbac-perm-check-grid" id="adm-role-perms-checklist"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-role')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu nhóm quyền</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 10: PHÂN QUYỀN TRỰC TIẾP CHO TỪNG TÀI KHOẢN NGƯỜI DÙNG -->
+  <div class="modal-backdrop" id="modal-admin-assign-role">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="adm-assign-modal-title">Phân quyền tài khoản</div>
+          <div style="font-size:12px; color:var(--cerulean-deep); font-weight:600;" id="adm-assign-modal-sub">Cấp vai trò &amp; quyền hạn chi tiết trên hệ thống</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modal-admin-assign-role')">×</button>
+      </div>
+      <form onsubmit="submitAdminAssignRoleForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="adm-assign-user-id" />
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="adm-assign-base-role">Phân hệ truy cập chính</label>
+              <select id="adm-assign-base-role" class="form-control" onchange="onAssignBaseRoleChange()">
+                <option value="candidate">Ứng viên tìm việc (Cổng Người lao động)</option>
+                <option value="employer">Nhà tuyển dụng (Cổng Doanh nghiệp HR)</option>
+                <option value="admin">Quản trị / Kiểm duyệt viên (Cổng Admin)</option>
+              </select>
+            </div>
+            <div class="form-group" id="adm-assign-rbac-group">
+              <label class="form-label" for="adm-assign-rbac-role">Nhóm quyền Quản trị (RBAC)</label>
+              <select id="adm-assign-rbac-role" class="form-control" onchange="onAssignRbacRoleChange()"></select>
+            </div>
+          </div>
+
+          <div id="adm-assign-emp-box" style="display:none;">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="adm-assign-company">Tên doanh nghiệp quản lý</label>
+                <input type="text" id="adm-assign-company" class="form-control" placeholder="Ví dụ: Công ty TNHH Điện tử VinaTech" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adm-assign-mst">Mã số thuế (MST)</label>
+                <input type="text" id="adm-assign-mst" class="form-control" placeholder="Ví dụ: 0108923456" />
+              </div>
+            </div>
+          </div>
+
+          <div id="adm-assign-admin-perms-box" style="display:none;">
+            <div class="rbac-custom-override-bar">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink-navy);">
+                <input type="checkbox" id="adm-assign-use-custom" onchange="toggleAssignCustomPermsMode()" />
+                <span>Tùy biến quyền cá nhân riêng cho tài khoản này (Ghi đè nhóm quyền)</span>
+              </label>
+            </div>
+            <div class="rbac-perm-check-grid" id="adm-assign-perms-checklist"></div>
+          </div>
+
+          <div id="adm-assign-nonadmin-note" class="rbac-nonadmin-info-box" style="display:none;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-assign-role')">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu phân quyền tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/store.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

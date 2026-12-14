@@ -1,0 +1,26 @@
+{
+  "name": "vieclamviet-mongodb-portal",
+  "version": "2.0.0",
+  "description": "Hệ thống Tìm việc làm cho Người lao động ViecLamViet kết nối MongoDB (vieclamviet_db)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/server.js --reseed"
+  },
+  "keywords": [
+    "vieclamviet",
+    "mongodb",
+    "express",
+    "mongoose"
+  ],
+  "author": "ViecLamViet",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.12.1",
+    "nodemailer": "^10.5.0",
+    "puppeteer-core": "^25.17.0"
+  }
+}

@@ -1,0 +1,1526 @@
+/* ==========================================================================
+   SHARED/GLOBAL.CSS — VIECLAMVIET DESIGN SYSTEM
+   Phong cách: Tông xanh nhạt hiện đại (Sky Blue / Mint), Font chữ tiếng Việt
+   không chân (Be Vietnam Pro), Hệ thống thẻ bo góc mềm mại, Sạch sẽ & Trực quan
+   trên cả máy tính lẫn điện thoại.
+   ========================================================================== */
+
+:root {
+  /* Sky Blue & Mint Modern Light Palette */
+  --sky-canvas: #f0f7fd;
+  --sky-wash: #e0f2fe;
+  --sky-tint: #bae6fd;
+  --surface-white: #ffffff;
+  --surface-subtle: #f8fafc;
+
+  /* Primary Sky / Cerulean Blue (Matching ViecLamViet Logo) */
+  --cerulean-primary: #0284c7;
+  --cerulean-bright: #0ea5e9;
+  --cerulean-cyan: #22d3ee;
+  --cerulean-hover: #0369a1;
+  --cerulean-deep: #075985;
+  --cerulean-soft: #e0f2fe;
+  --primary-200: #bae6fd;
+
+  /* Mint / Emerald Accent */
+  --jade-trust: #059669;
+  --mint-bright: #10b981;
+  --jade-bg: #ecfdf5;
+  --jade-border: #a7f3d0;
+  --mint-100: #d1fae5;
+
+  /* Typography Ink */
+  --ink-navy: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+
+  /* Semantic Status Signals */
+  --amber-signal: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+
+  --crimson-alert: #dc2626;
+  --crimson-bg: #fef2f2;
+  --crimson-border: #fecaca;
+
+  /* Borders & Hairlines */
+  --line-hairline: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --line-sky: #bae6fd;
+
+  /* Soft Rounded Corner Tokens */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Soft Modern Shadows */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 8px 24px rgba(2, 132, 199, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 14px 32px rgba(2, 132, 199, 0.13), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --shadow-header: 0 8px 24px rgba(2, 132, 199, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--sky-canvas);
+  color: var(--ink-navy);
+  line-height: 1.6;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cerulean-primary);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   VIECLAMVIET BRAND LOGO SYSTEM (SHARED ACROSS ALL PAGES)
+   ========================================================================== */
+
+.vieclamviet-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.vieclamviet-logo:hover {
+  transform: translateY(-1px);
+}
+
+.vieclamviet-logo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(14, 165, 233, 0.28));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.vieclamviet-logo:hover .vieclamviet-logo-icon {
+  filter: drop-shadow(0 8px 16px rgba(14, 165, 233, 0.38));
+}
+
+.vieclamviet-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vieclamviet-logo-wordmark {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  display: flex;
+  align-items: baseline;
+}
+
+.vieclamviet-logo-wordmark .part-vieclam {
+  color: #0284c7;
+}
+
+.vieclamviet-logo-wordmark .part-viet {
+  color: #0f172a;
+}
+
+.vieclamviet-logo-tagline {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HEADER SCROLL PROGRESS BAR & STICKY SCROLL REACTION
+   ========================================================================== */
+
+.header-scroll-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #22d3ee 0%, #0284c7 55%, #10b981 100%);
+  transition: width 0.1s ease-out;
+  z-index: 950;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BUTTONS, STAMPS & BADGES (SOFT ROUNDED)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border: 1px solid #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #0369a1;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+  transform: translateY(-1px);
+}
+
+.btn-mint {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 1px solid #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.btn-mint:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: #047857;
+  transform: translateY(-1px);
+}
+
+.btn-soft {
+  background-color: var(--sky-wash);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+}
+
+.btn-soft:hover {
+  background-color: var(--sky-tint);
+  color: var(--ink-navy);
+}
+
+.btn-outline {
+  background-color: var(--surface-white);
+  color: var(--ink-body);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-outline:hover {
+  background-color: var(--sky-canvas);
+  border-color: var(--cerulean-primary);
+  color: var(--cerulean-primary);
+}
+
+.btn-amber {
+  background-color: var(--amber-bg);
+  color: var(--amber-signal);
+  border: 1px solid var(--amber-border);
+}
+
+.btn-amber:hover {
+  background-color: #fef3c7;
+}
+
+.btn-danger-soft {
+  background-color: var(--crimson-bg);
+  color: var(--crimson-alert);
+  border: 1px solid var(--crimson-border);
+}
+
+.btn-danger-soft:hover {
+  background-color: #fee2e2;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 15px;
+  border-radius: var(--radius-sm);
+}
+
+/* Badges & Verification Stamps */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.badge-verified {
+  background-color: var(--jade-bg);
+  color: var(--jade-trust);
+  border: 1px solid var(--jade-border);
+}
+
+.badge-sky {
+  background-color: var(--cerulean-soft);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+}
+
+.badge-pending {
+  background-color: var(--amber-bg);
+  color: var(--amber-signal);
+  border: 1px solid var(--amber-border);
+}
+
+.badge-danger {
+  background-color: var(--crimson-bg);
+  color: var(--crimson-alert);
+  border: 1px solid var(--crimson-border);
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-row-2 > * {
+  min-width: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-navy);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface-white);
+  color: var(--ink-navy);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-control:focus {
+  border-color: var(--cerulean-primary);
+  outline: none;
+  box-shadow: 0 0 0 3.5px rgba(14, 165, 233, 0.16);
+}
+
+/* ==========================================================================
+   MODALS & TOAST
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-sky);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+}
+
+.modal-header {
+  padding: 18px 22px;
+  background: linear-gradient(135deg, var(--sky-wash) 0%, #f0f9ff 100%);
+  border-bottom: 1px solid var(--line-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-white);
+  color: var(--ink-body);
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-hairline);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--crimson-bg);
+  color: var(--crimson-alert);
+  border-color: var(--crimson-border);
+}
+
+.modal-body {
+  padding: 22px;
+}
+
+.modal-footer {
+  padding: 14px 22px;
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--line-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: 20px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  background: var(--ink-navy);
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+  border-left: 4px solid var(--cerulean-bright);
+  font-size: 13.5px;
+  max-width: 390px;
+  width: 100%;
+}
+
+.toast-item.success {
+  border-left-color: #10b981;
+}
+
+.toast-item.warning {
+  border-left-color: #f59e0b;
+}
+
+/* ==========================================================================
+   PORTAL HEADER & OPERATIONS DESK LAYOUT (DOANH NGHIỆP & QUẢN TRỊ VIÊN)
+   ========================================================================== */
+
+.portal-topbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-sky);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.portal-topbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-header);
+}
+
+.portal-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  padding: 8px 24px;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.portal-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.portal-role-badge.is-admin {
+  background: var(--jade-bg);
+  color: #047857;
+  border: 1px solid var(--jade-border);
+}
+
+.portal-role-badge.is-employer {
+  background: var(--cerulean-soft);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+}
+
+.portal-role-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--sky-wash);
+  border: 1px solid var(--line-sky);
+  color: var(--cerulean-deep);
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+/* Đường dẫn mục đang xem (Breadcrumb động) trên Header Quản trị & HR */
+.portal-breadcrumb-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-hairline);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portal-bc-root {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.portal-bc-sep {
+  font-size: 14px;
+  font-weight: 700;
+  color: #94a3b8;
+  line-height: 1;
+}
+
+.portal-bc-current {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-hairline);
+  background: var(--surface-white);
+  color: var(--ink-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.portal-home-link:hover {
+  border-color: var(--cerulean-primary);
+  background: var(--sky-canvas);
+  color: var(--cerulean-primary);
+}
+
+.portal-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Menu nhỏ tài khoản sổ xuống góc phải dùng chung cho mọi phân quyền */
+.portal-account-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.portal-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  color: var(--ink-navy);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.portal-account-btn:hover,
+.portal-account-btn.active {
+  background: var(--sky-wash);
+  border-color: var(--cerulean-primary);
+  color: var(--cerulean-primary);
+}
+
+.portal-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #22d3ee, #0284c7);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.portal-acct-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+  min-width: 0;
+}
+
+.portal-acct-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-acct-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 165px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface-white);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+  display: none;
+  flex-direction: column;
+  z-index: 1600;
+  overflow: hidden;
+}
+
+.portal-account-panel.open {
+  display: flex;
+}
+
+.portal-account-panel-head {
+  padding: 13px 16px;
+  background: linear-gradient(135deg, var(--sky-wash) 0%, #f0f9ff 100%);
+  border-bottom: 1px solid var(--line-sky);
+}
+
+.portal-account-panel-body {
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.portal-account-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-navy);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-hairline);
+  text-decoration: none;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.portal-account-menu-link > span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.portal-account-menu-link:hover {
+  background: var(--sky-wash);
+  border-color: var(--line-sky);
+  color: var(--cerulean-primary);
+}
+
+.portal-layout {
+  display: grid;
+  grid-template-columns: 268px 1fr;
+  min-height: calc(100vh - 69px);
+}
+
+.portal-sidebar {
+  background: var(--surface-white);
+  border-right: 1px solid var(--line-hairline);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portal-org-box {
+  background: linear-gradient(145deg, var(--sky-canvas) 0%, #ffffff 100%);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-org-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-navy);
+  margin-top: 8px;
+}
+
+.portal-org-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.portal-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.portal-menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-body);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-hairline);
+  text-align: left;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portal-menu-btn:hover {
+  background: var(--sky-wash);
+  color: var(--cerulean-primary);
+  transform: translateX(2px);
+}
+
+.portal-menu-btn.active {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+}
+
+.portal-main {
+  padding: 28px 32px;
+  max-width: 1180px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stats-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  background: var(--surface-white);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink-navy);
+  margin: 4px 0 2px;
+  letter-spacing: -0.02em;
+}
+
+.stat-note {
+  font-size: 12px;
+  color: var(--jade-trust);
+  font-weight: 600;
+}
+
+.panel-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-sky);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-hairline);
+  flex-wrap: wrap;
+}
+
+.panel-card-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-hairline);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  background: var(--sky-canvas);
+  color: var(--ink-body);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-sky);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line-hairline);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: var(--sky-canvas);
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   NOTIFICATION BELL DROPDOWN & CHAT MESSAGES & FUNNEL BARS
+   ========================================================================== */
+
+.notif-bell-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.notif-bell-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  color: var(--cerulean-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.18s ease;
+}
+
+.notif-bell-btn:hover {
+  background: var(--sky-wash);
+  transform: translateY(-1px);
+}
+
+.notif-unread-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--crimson-alert);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.notif-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: var(--surface-white);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  display: none;
+  flex-direction: column;
+  z-index: 1500;
+  overflow: hidden;
+}
+
+.notif-dropdown-panel.open {
+  display: flex;
+}
+
+.notif-dropdown-header {
+  padding: 11px 14px;
+  background: var(--sky-wash);
+  border-bottom: 1px solid var(--line-sky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.notif-mark-read-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cerulean-primary);
+}
+
+.notif-mark-read-btn:hover {
+  text-decoration: underline;
+}
+
+.notif-dropdown-body {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.notif-dropdown-item {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-hairline);
+  transition: background-color 0.15s ease;
+}
+
+.notif-dropdown-item.unread {
+  background: #f0f9ff;
+  border-left: 3px solid var(--cerulean-primary);
+}
+
+.notif-dropdown-item:hover {
+  background: var(--surface-subtle);
+}
+
+/* Chat Window inside Modal */
+.chat-messages-box {
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.chat-bubble.from-employer {
+  align-self: flex-start;
+  background: var(--surface-white);
+  border: 1px solid var(--line-sky);
+  color: var(--ink-navy);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.from-candidate {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-meta {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+/* Visual Analytics Funnel Bars */
+.funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.funnel-bar-card {
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.funnel-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: #dbeafe;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.funnel-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+}
+
+@media (max-width: 1024px) {
+  .portal-layout {
+    grid-template-columns: 1fr;
+  }
+  .portal-breadcrumb-bar {
+    display: none;
+  }
+  .portal-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line-hairline);
+  }
+  .portal-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .portal-menu-btn {
+    width: auto;
+  }
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .portal-topbar-inner {
+    padding: 10px 12px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .portal-user-actions {
+    gap: 5px;
+  }
+  .portal-user-actions .btn-sm {
+    padding: 5px 8px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .portal-role-tag,
+  .portal-home-label,
+  .portal-role-badge {
+    display: none;
+  }
+  .portal-home-link {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .portal-acct-sub {
+    display: none;
+  }
+  .portal-account-btn {
+    height: 32px;
+    padding: 0 8px 0 5px;
+    gap: 5px;
+  }
+  .portal-account-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  .portal-acct-title {
+    max-width: 96px;
+    font-size: 11px;
+  }
+  .portal-account-panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+  .portal-main {
+    padding: 18px 16px;
+  }
+  .panel-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+  .stats-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .vieclamviet-logo {
+    gap: 8px;
+  }
+  .vieclamviet-logo-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .vieclamviet-logo-wordmark {
+    font-size: 15px;
+  }
+  .vieclamviet-logo-tagline {
+    display: none;
+  }
+  .notif-bell-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .notif-dropdown-panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+[id$="-section"] {
+  scroll-margin-top: 86px;
+}
+
+/* ==========================================================================
+   HỆ THỐNG HIỂN THỊ LỖI KIỂM TRA BIỂU MẪU TIẾNG VIỆT & CHECKLIST MẬT KHẨU
+   ========================================================================== */
+.form-control.input-invalid,
+button.input-invalid,
+input.input-invalid,
+select.input-invalid,
+textarea.input-invalid {
+  border-color: #dc2626 !important;
+  background-color: #fff5f5 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+.field-error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dc2626;
+  line-height: 1.4;
+  animation: fadeInError 0.18s ease-out;
+}
+
+.form-error-banner {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  color: #991b1b;
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: fadeInError 0.2s ease-out;
+}
+
+.form-error-banner-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: #b91c1c;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-error-banner ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.form-error-banner li {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.pw-checklist-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid var(--line-sky);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-size: 11.5px;
+}
+
+.pw-rule-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.pw-rule-item.pass {
+  color: #059669;
+}
+
+.pw-rule-item.fail {
+  color: #dc2626;
+}
+
+.pw-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pw-input-wrap .form-control {
+  padding-right: 68px !important;
+  width: 100%;
+}
+
+.pw-toggle-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid var(--line-sky);
+  background: var(--sky-canvas);
+  color: var(--cerulean-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pw-toggle-eye-btn:hover {
+  background: var(--sky-wash);
+  border-color: var(--cerulean-primary);
+  color: var(--cerulean-primary);
+}
+
+@media (max-width: 640px) {
+  .pw-checklist-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeInError {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   PHÂN QUYỀN TRUY CẬP NGHIÊM NGẶT (RBAC GUARD) & TRẠNG THÁI MONGODB
+   ========================================================================== */
+.rbac-guard-container {
+  min-height: calc(100vh - 82px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.rbac-guard-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface-white);
+  border: 1.5px solid var(--crimson-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.rbac-guard-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: var(--crimson-bg);
+  color: var(--crimson-alert);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border: 1px solid var(--crimson-border);
+}
+
+.rbac-demo-box {
+  margin-top: 20px;
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  min-width: 0;
+}
+
+.rbac-demo-box .btn {
+  white-space: normal;
+  flex-wrap: wrap;
+  text-align: left;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+
+@media (max-width: 768px) {
+  .modal-body {
+    padding: 16px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-footer {
+    padding: 12px 16px;
+  }
+  .portal-user-actions .guard-home-btn {
+    display: none;
+  }
+  .rbac-guard-card {
+    padding: 20px 14px;
+  }
+  .rbac-demo-box {
+    padding: 12px;
+  }
+}
+
+.mongo-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--jade-border);
+  background: var(--jade-bg);
+  color: var(--jade-trust);
+  white-space: nowrap;
+}
+
+.mongo-status-pill.offline {
+  border-color: var(--amber-border);
+  background: var(--amber-bg);
+  color: var(--amber-signal);
+}
+
+.mongo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.mongo-status-pill.offline .mongo-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}

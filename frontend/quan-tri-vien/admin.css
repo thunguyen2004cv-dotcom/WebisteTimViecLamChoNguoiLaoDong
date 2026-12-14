@@ -1,0 +1,406 @@
+/* ==========================================================================
+   QUAN-TRI-VIEN/ADMIN.CSS — GIAO DIỆN TRUNG TÂM QUẢN TRỊ VIÊN VIECLAMVIET
+   Quản lý toàn diện 12 Collections MongoDB (vieclamviet_db)
+   ========================================================================== */
+
+.admin-header-banner {
+  background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+  border: 1.5px solid var(--jade-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Thanh chỉ báo kết nối thời gian thực tới MongoDB */
+.admin-mongo-card {
+  background: #ffffff;
+  border: 1.5px solid var(--jade-border);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.08);
+}
+
+.admin-mongo-card.offline {
+  border-color: var(--amber-border);
+  background: #fffbeb;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.08);
+}
+
+.admin-mongo-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-user-filter-bar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.8fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-toolbar-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* Thanh chuyển tiểu mục (Sub-tabs) bên trong các phân hệ Admin */
+.admin-subtab-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.admin-subtab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-body);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.admin-subtab-btn:hover {
+  color: var(--cerulean-primary);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.admin-subtab-btn.active {
+  background: #ffffff;
+  color: var(--cerulean-primary);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+}
+
+/* Bộ lọc trạng thái dạng viên thuốc (Filter Pills) */
+.admin-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.admin-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-body);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.admin-pill-btn:hover {
+  border-color: var(--cerulean-primary);
+  color: var(--cerulean-primary);
+}
+
+.admin-pill-btn.active {
+  background: var(--cerulean-primary);
+  border-color: var(--cerulean-primary);
+  color: #ffffff;
+}
+
+/* Thẻ mức độ vi phạm từ khóa cấm */
+.badge-severity-high {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  font-weight: 700;
+}
+
+.badge-severity-medium {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  font-weight: 700;
+}
+
+.badge-inactive {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+/* Bảng thống kê thu gọn trong từng tab */
+.mini-stat-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mini-stat-item {
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.mini-stat-item strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-navy);
+}
+
+.mini-stat-item span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   PHÂN HỆ PHÂN QUYỀN & MA TRẬN VAI TRÒ RBAC (MONGODB role_permissions)
+   ========================================================================== */
+
+#adm-sidebar-role-badge {
+  display: inline-block;
+  white-space: normal;
+  text-align: left;
+  border-radius: 8px;
+  line-height: 1.35;
+  padding: 4px 10px;
+}
+
+.portal-menu-btn.is-locked-perm {
+  opacity: 0.62;
+}
+
+.rbac-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.rbac-role-card {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rbac-role-card:hover {
+  border-color: var(--line-sky);
+  box-shadow: var(--shadow-sm);
+}
+
+.rbac-role-card.is-super {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 65%);
+  border-color: var(--jade-border);
+}
+
+.rbac-perm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.rbac-perm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--sky-canvas);
+  color: var(--cerulean-deep);
+  border: 1px solid var(--line-sky);
+}
+
+.rbac-perm-pill.is-portal {
+  background: #f8fafc;
+  color: var(--ink-body);
+  border-color: var(--line-strong);
+}
+
+.rbac-matrix-table th,
+.rbac-matrix-table td {
+  vertical-align: middle;
+}
+
+.rbac-matrix-table th {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.rbac-matrix-check-cell {
+  text-align: center;
+  min-width: 130px;
+  max-width: 180px;
+}
+
+.rbac-matrix-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cerulean-primary);
+  cursor: pointer;
+}
+
+.rbac-matrix-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.rbac-perm-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.rbac-perm-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rbac-perm-check-item:hover {
+  border-color: var(--cerulean-primary);
+  background: var(--sky-canvas);
+}
+
+.rbac-perm-check-item.is-disabled {
+  opacity: 0.65;
+  background: #f8fafc;
+  cursor: default;
+}
+
+.rbac-perm-check-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--cerulean-primary);
+  flex-shrink: 0;
+}
+
+.rbac-custom-override-bar {
+  background: var(--sky-canvas);
+  border: 1px solid var(--line-sky);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.rbac-nonadmin-info-box {
+  background: #f8fafc;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .admin-user-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-subtab-bar {
+    flex-wrap: wrap;
+    border-radius: 14px;
+    padding: 6px;
+    overflow-x: visible;
+  }
+  .admin-subtab-btn {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 680px) {
+  .rbac-roles-grid,
+  .rbac-perm-check-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   BANNER & HÀNG ĐỢI DUYỆT ĐỀ XUẤT NGÀNH NGHỀ / KCN TỪ DOANH NGHIỆP
+   ========================================================================== */
+.adm-catalog-pending-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.adm-pending-row-highlight {
+  background: rgba(254, 243, 199, 0.38) !important;
+}
+
+.adm-proposer-meta {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #b45309;
+  font-weight: 600;
+}
